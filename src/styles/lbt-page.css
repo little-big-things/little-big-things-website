@@ -299,6 +299,7 @@
       }
       .btn-ghost:hover { background: color-mix(in srgb, var(--page-fg) 6%, var(--page-card-bg)); }
       .btn:hover .arrow { transform: translateX(3px); transition-duration: var(--dur-lift-in); }
+      .btn:hover .arrow-down { transform: translateY(2px); }
     }
     /* Reduced motion: keep the colour and shadow fades, drop the movement. */
     @media (prefers-reduced-motion: reduce) {
@@ -914,3 +915,54 @@
 
     /* Selection */
     ::selection { background: var(--page-accent); color: var(--page-accent-fg); }
+
+    /* ========================================================================
+       PRESS PAGE (/press) — label column on the left, content on the right,
+       the same split as .section-head.
+       ======================================================================== */
+    .press-intro { padding-bottom: 64px; }
+    .press-intro .section-title { margin: 0; }
+    .press-block { padding: 64px 0; border-top: 1px solid var(--page-rule); }
+    .press-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+    @media (max-width: 880px) { .press-split { grid-template-columns: 1fr; gap: 24px; } }
+    .press-h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); margin: 0; }
+    .press-note { font-family: var(--font-text); color: var(--page-muted); margin: 12px 0 0; max-inline-size: 26em; }
+    .press-meta { display: block; font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-subtle); font-weight: 400; margin-top: 2px; }
+
+    .press-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--page-rule); }
+    .press-facts > div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--page-rule); }
+    .press-facts dt { font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-subtle); margin-bottom: 4px; }
+    .press-facts dd { margin: 0; font-family: var(--font-ui); font-size: 1rem; }
+    .press-facts a, .press-intro .section-kicker a { color: var(--page-accent); }
+    @media (max-width: 880px) { .press-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .press-facts { grid-template-columns: 1fr; } }
+    .press-type { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
+
+    .press-copies { display: grid; gap: 32px; }
+    .press-copy p { margin: 0; color: var(--page-muted); line-height: 1.6; }
+    .press-copy-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .press-copy-head h3 { font-size: var(--fs-caption); font-family: var(--font-ui); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--page-subtle); margin: 0; }
+    .press-copy-btn {
+      font: 500 var(--fs-caption) var(--font-ui); color: var(--page-accent);
+      background: none; border: 1px solid var(--page-rule-strong); border-radius: var(--radius-sm);
+      padding: 6px 12px; min-height: 32px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .press-copy-btn svg { width: 14px; height: 14px; flex: none; }
+    @media (hover: hover) { .press-copy-btn:hover { border-color: var(--page-accent); } }
+
+    .press-founders { grid-template-columns: 1fr; }
+    /* Download links are secondary (ghost) buttons; the file type and size
+       sit beside the button, not inside it. */
+    .press-download { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+    .press-download .press-meta { margin: 0; }
+
+    .press-logos, .press-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+    @media (max-width: 560px) { .press-logos, .press-swatches { grid-template-columns: 1fr; } }
+    .press-logo-tile { aspect-ratio: 4 / 3; display: grid; place-items: center; border: 1px solid var(--page-rule); margin-bottom: 12px; }
+    .press-logo-tile img { width: 60%; height: auto; }
+    .press-logo-label { font-family: var(--font-ui); font-weight: 500; }
+    .press-swatch { aspect-ratio: 4 / 3; border: 1px solid var(--page-rule); margin-bottom: 12px; }
+    :is(.press-logo-tile, .press-swatch).is-mountain { background: var(--color-mountain); }
+    :is(.press-logo-tile, .press-swatch).is-paper { background: var(--color-paper); }
+    :is(.press-logo-tile, .press-swatch).is-ink { background: var(--color-ink); }

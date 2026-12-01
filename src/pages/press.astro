@@ -1,0 +1,197 @@
+---
+// Press kit: facts, copy-ready descriptions, founder bios and photos, logos,
+// colours, and who to email. Bios match the homepage; confirm both with Tim
+// and Christina before launch.
+import { Picture } from "astro:assets";
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import Mark from "../components/Mark.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import timPhoto from "../assets/team/tim-frazer.jpg";
+import christinaPhoto from "../assets/team/christina-frazer.jpg";
+
+const nav = [
+	{ href: "/#work", label: "Work" },
+	{ href: "/#services", label: "Services" },
+	{ href: "/#team", label: "About" },
+	{ href: "/#contact", label: "Contact" },
+];
+
+const headshot = {
+	formats: ["avif", "webp"] as ("avif" | "webp")[],
+	widths: [240, 480],
+	sizes: "(max-width: 1100px) 160px, 200px",
+	loading: "lazy" as const,
+	decoding: "async" as const,
+};
+
+const shortCopy =
+	"Little Big Things is a data and engineering consultancy led by Tim and Christina Frazer. Since 2017 it has helped founders and technical leaders take hard problems from strategy through to production.";
+const longCopy =
+	"Little Big Things is a data and engineering consultancy for founders and technical leaders who need senior hands. Founded in 2017 by Tim and Christina Frazer, the team owns the problem from strategy through to production: data models, pipelines, and warehouses; the systems that hold them together; and AI set up where it saves a team real time. Work starts small, with a fixed-scope, fixed-fee diagnostic, and grows from there. The team spans eight hours of time zones, from Pacific time in Vancouver to UK time in London.";
+
+const logos = [
+	{ file: "lbt-mark-mountain.svg", label: "Mountain", note: "For light backgrounds", tile: "is-paper" },
+	{ file: "lbt-mark-ink.svg", label: "Ink", note: "One colour, light backgrounds", tile: "is-paper" },
+	{ file: "lbt-mark-paper.svg", label: "Paper", note: "For dark backgrounds", tile: "is-mountain" },
+];
+
+const colours = [
+	{ name: "Mountain", hex: "#190ADB", rgb: "25 10 219", cls: "is-mountain" },
+	{ name: "Paper", hex: "#FFFAF8", rgb: "255 250 248", cls: "is-paper" },
+	{ name: "Ink", hex: "#1C1C1E", rgb: "28 28 30", cls: "is-ink" },
+];
+---
+
+<MarketingLayout
+	title="Press — Little Big Things"
+	description="Press kit for Little Big Things: company facts, descriptions, founder bios and photos, logos, and brand colours."
+	canonical="https://littlebigthings.co/press"
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="nav-mark" href="/" aria-label="Little Big Things — home">
+        <Mark />
+        <span class="wm">Little Big Things</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li class="nav-cta"><a class="btn btn-primary" href="/#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+  <!-- ===== INTRO ===== -->
+  <section class="press-intro">
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <div class="eyebrow"><span class="bar"></span><span>Press</span></div>
+          <h1 class="section-title">Press kit</h1>
+        </div>
+        <p class="section-kicker">
+          Facts, descriptions, photos, and logos for writing about Little Big Things. For interviews or anything not here, email <a href="mailto:tim@littlebigthings.co">tim@littlebigthings.co</a>.
+        </p>
+      </header>
+
+      <dl class="press-facts">
+        <div><dt>Founders</dt><dd>Tim Frazer and Christina Frazer</dd></div>
+        <div><dt>What we do</dt><dd>Data, engineering, and AI enablement</dd></div>
+        <div><dt>Founded</dt><dd>2017</dd></div>
+        <div><dt>Press contact</dt><dd><a href="mailto:tim@littlebigthings.co">tim@littlebigthings.co</a></dd></div>
+        <div><dt>Website</dt><dd><a href="https://littlebigthings.co">littlebigthings.co</a></dd></div>
+        <div><dt>Based</dt><dd>Philadelphia · Vancouver · London · New York · Denver</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== DESCRIPTIONS ===== -->
+  <section class="press-block" aria-labelledby="about-heading">
+    <div class="container press-split">
+      <h2 class="press-h2" id="about-heading">About Little Big Things</h2>
+      <div class="press-copies">
+        <div class="press-copy">
+          <div class="press-copy-head"><h3>Short</h3><button class="press-copy-btn" type="button" data-copy="copy-short">Copy</button></div>
+          <p id="copy-short">{shortCopy}</p>
+        </div>
+        <div class="press-copy">
+          <div class="press-copy-head"><h3>Long</h3><button class="press-copy-btn" type="button" data-copy="copy-long">Copy</button></div>
+          <p id="copy-long">{longCopy}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOUNDERS ===== -->
+  <section class="press-block" aria-labelledby="founders-heading">
+    <div class="container press-split">
+      <h2 class="press-h2" id="founders-heading">Founders</h2>
+      <div class="team-grid press-founders">
+        <article class="about-card">
+          <figure class="headshot"><Picture src={timPhoto} {...headshot} alt="Tim Frazer" style="object-position: 50% 20%" /></figure>
+          <div class="role">Co-founder · Data &amp; AI engineering</div>
+          <h3 class="name">Tim Frazer</h3>
+          <p>Tim is a self-taught engineer turned multi-time Director of Data Engineering. He is currently at Trust &amp; Will; before that he ran data and analytics at Thrive Global and was a senior engineer at Bonobos through the Walmart acquisition. He teaches data and Python at BrainStation and writes <a href="https://selftaught.engineer" target="_blank" rel="noopener">Self Taught Engineer<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+          <div class="press-download"><a class="btn btn-ghost" href={timPhoto.src} download="tim-frazer.jpg">Download photo<span class="visually-hidden"> of Tim Frazer</span> <span class="arrow arrow-down" aria-hidden="true">&darr;</span></a><span class="press-meta">JPG · {timPhoto.width}&times;{timPhoto.height}</span></div>
+        </article>
+
+        <article class="about-card">
+          <figure class="headshot"><Picture src={christinaPhoto} {...headshot} alt="Christina Frazer" style="object-position: 50% 40%" /></figure>
+          <div class="role">Co-founder · Systems, ML &amp; research</div>
+          <h3 class="name">Christina Frazer</h3>
+          <p>Christina is a System Development Engineer at Amazon Web Services, with a PhD in Neurobiology from King&rsquo;s College London. Before AWS she launched and ran The Lancet Digital Health as a senior editor. She brings research rigour to any work that touches health, life sciences, or evaluation.</p>
+          <div class="press-download"><a class="btn btn-ghost" href={christinaPhoto.src} download="christina-frazer.jpg">Download photo<span class="visually-hidden"> of Christina Frazer</span> <span class="arrow arrow-down" aria-hidden="true">&darr;</span></a><span class="press-meta">JPG · {christinaPhoto.width}&times;{christinaPhoto.height}</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOGOS ===== -->
+  <section class="press-block" aria-labelledby="logos-heading">
+    <div class="container press-split">
+      <div>
+        <h2 class="press-h2" id="logos-heading">Logo</h2>
+        <p class="press-note">Please don&rsquo;t stretch, recolour, or add effects to the mark. Leave clear space around it at least the height of the base bar.</p>
+      </div>
+      <ul class="press-logos">
+        {logos.map((l) => (
+          <li>
+            <div class={`press-logo-tile ${l.tile}`}><img src={`/press/${l.file}`} alt="" width="160" height="50" /></div>
+            <div class="press-logo-label">{l.label}<span class="press-meta">{l.note}</span></div>
+            <div class="press-download"><a class="btn btn-ghost" href={`/press/${l.file}`} download>Download SVG<span class="visually-hidden"> of the {l.label} mark</span> <span class="arrow arrow-down" aria-hidden="true">&darr;</span></a></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== COLOURS + TYPE ===== -->
+  <section class="press-block" aria-labelledby="brand-heading">
+    <div class="container press-split">
+      <h2 class="press-h2" id="brand-heading">Colours &amp; type</h2>
+      <div>
+        <ul class="press-swatches">
+          {colours.map((c) => (
+            <li>
+              <div class={`press-swatch ${c.cls}`} aria-hidden="true"></div>
+              <div class="press-logo-label">{c.name}<span class="press-meta">{c.hex} · RGB {c.rgb}</span></div>
+            </li>
+          ))}
+        </ul>
+        <dl class="press-facts press-type">
+          <div><dt>Headings &amp; UI</dt><dd>Söhne, by Klim Type Foundry</dd></div>
+          <div><dt>Body text</dt><dd>Lora, by Cyreal</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <SiteFooter />
+
+  <script>
+    // Copy buttons for the descriptions. Without clipboard access the text is
+    // still there to select by hand.
+    // Lucide "check" (ISC licence, lucide.dev), shown with "Copied".
+    const check = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+      const target = document.getElementById(btn.dataset.copy ?? "");
+      if (!target || !navigator.clipboard) { btn.hidden = true; return; }
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(target.textContent?.trim() ?? "");
+          btn.innerHTML = `${check}Copied`;
+        } catch {
+          btn.textContent = "Select and copy";
+        }
+        setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+      });
+    });
+  </script>
+</MarketingLayout>

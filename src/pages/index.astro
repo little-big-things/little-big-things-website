@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import MarketingLayout from "../layouts/MarketingLayout.astro";
 import Mark from "../components/Mark.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 // Client logos: one-colour SVGs (fill="currentColor"), named for the client.
 import TrustAndWill from "../assets/logos/trust-and-will.svg";
 import Bonobos from "../assets/logos/bonobos.svg";
@@ -15,7 +16,6 @@ import christinaPhoto from "../assets/team/christina-frazer.jpg";
 import helenPhoto from "../assets/team/helen-v-holmes.jpg";
 import chelseaPhoto from "../assets/team/chelsea-charles.jpg";
 
-const year = new Date().getFullYear();
 
 // Draft copy for the revamp (Site Revamp Plan, Phase 3 page order). Anything
 // marked "pending" waits on Tim and Christina's answers at Review 2.
@@ -473,31 +473,12 @@ const trusted: TrustedClient[] = [
   </main>
 
   <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container foot-grid">
-      <div class="left nav-mark">
-        <Mark />
-        <span class="wm">Little Big Things</span>
-      </div>
-      <nav class="foot-links" aria-label="Footer">
-        <ul>
-          {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-          <li><a href="https://littlebighumans.co" {...ext}>Little Big Humans<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-        </ul>
-      </nav>
-      <div class="right">Est. 2017 · PHL · YVR · LDN · NYC · DEN<br />&copy; <span data-year>{year}</span> Little Big Things</div>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <!-- Rocket cursor over "ship." (mouse and trackpad; see the script). -->
   <span class="rocket-cursor" aria-hidden="true"><span class="rocket-cursor-glyph">🚀</span></span>
 
   <script>
-    // Copyright year: the visitor's current year, so it never goes stale on a
-    // static build. The build year in the HTML is the fallback.
-    document.querySelectorAll("[data-year]").forEach((el) => {
-      el.textContent = String(new Date().getFullYear());
-    });
 
     // Side menu (phones). Opens from the button; closes on Escape, on a link,
     // on a click outside, or when focus leaves the menu.
