@@ -933,7 +933,7 @@
     .press-facts > div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--page-rule); }
     .press-facts dt { font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-subtle); margin-bottom: 4px; }
     .press-facts dd { margin: 0; font-family: var(--font-ui); font-size: 1rem; }
-    .press-facts a, .press-intro .section-kicker a { color: var(--page-accent); }
+    .press-facts a { color: var(--page-accent); }
     @media (max-width: 880px) { .press-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .press-facts { grid-template-columns: 1fr; } }
     .press-type { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
