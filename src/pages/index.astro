@@ -14,6 +14,7 @@ import JoopiterWordmark from "../assets/logos/joopiter-wordmark.svg";
 import timPhoto from "../assets/team/tim-frazer.jpg";
 import christinaPhoto from "../assets/team/christina-frazer.jpg";
 import helenPhoto from "../assets/team/helen-v-holmes.jpg";
+import chelseaPhoto from "../assets/team/chelsea-charles.jpg";
 
 const year = new Date().getFullYear();
 
@@ -41,7 +42,7 @@ const headshot = {
 // their headshot arrives. Roles in [brackets] are placeholders to confirm.
 const crew: { name: string; role: string; photo?: ImageMetadata; pos?: string }[] = [
 	{ name: "Helen V. Holmes", role: "AI enablement & Interfaces", photo: helenPhoto, pos: "28% 45%" },
-	{ name: "Chelsea Charles", role: "Executive Assistant" },
+	{ name: "Chelsea Charles", role: "Executive Assistant", photo: chelseaPhoto },
 	{ name: "Hentry Deane", role: "[Role]" },
 	{ name: "polycap", role: "[Role]" }, // Slack handle; swap in their name
 	{ name: "Skye", role: "Office dog · Head of Morale" },
@@ -51,8 +52,8 @@ const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").s
 // The hero accent word, one span per letter for the weight sweep.
 const accent = [..."compound."];
 
-// Clients in the hero's logo ticker. A client with a logo component shows
-// its logo; the rest show their name as text until we have their files.
+// Clients in the hero's logo ticker. Each shows its logo (an SVG component
+// or an image URL); a client without one falls back to its name as text.
 // `height` overrides the default logo height where a mark looks too big;
 // `shift` nudges a logo up or down so its letters, not its box, sit on the
 // row's centre line; `style` adds any other one-off CSS.
@@ -71,7 +72,6 @@ const trusted: TrustedClient[] = [
 	{ name: "Thrive Global", Logo: ThriveGlobal, height: "0.85em" }, // all-caps mark: smaller to match by eye
 	{ name: "Bonobos", Logo: Bonobos, height: "0.62em" }, // heavy all-caps mark
 	{ name: "Joopiter", src: joopiterUrl, ratio: 681 / 149, height: "1.3em" }, // mark + wordmark lockup, as an image
-	{ name: "Amazon" }, // text until we have its logo file
 ];
 ---
 
@@ -148,8 +148,7 @@ const trusted: TrustedClient[] = [
       </div>
     </div>
 
-    <!-- Logo ticker. Names are set as text wordmarks until there are real
-         logo files (and each client's OK to show them). -->
+    <!-- Logo ticker. Each client still needs to OK showing their logo. -->
     <div class="logo-ticker" data-ticker>
       <h2 class="visually-hidden">Trusted by</h2>
       <ul class="visually-hidden">
