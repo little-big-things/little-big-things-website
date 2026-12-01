@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  Source for the social media assets in public/press/social/. One template,
+  one layout per asset, picked by ?a=<name>. Render with render.sh, which
+  opens this file in headless Chrome at each asset's exact size.
+  render.sh embeds the fonts from public/fonts as data URLs, because Chrome
+  refuses web fonts over file://. If Söhne fails to load, a red bar appears across the top of the
+  image: re-render rather than ship it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- render.sh writes fonts.css next to a copy of this file, with Söhne
+     embedded from public/fonts. -->
+<link rel="stylesheet" href="fonts.css" />
+<style>
+  :root { --mountain: #190ADB; --paper: #FFFAF8; --ink: #1C1C1E; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: var(--w); height: var(--h); overflow: hidden; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Söhne", sans-serif; -webkit-font-smoothing: antialiased;
+    display: grid; place-items: center;
+  }
+  body.on-mountain { background: var(--mountain); color: var(--paper); }
+  .mark { display: block; fill: var(--mountain); }
+  .on-mountain .mark { fill: var(--paper); }
+  .stack { display: grid; justify-items: center; text-align: center; }
+  .lockup { display: flex; align-items: center; gap: .45em; font-weight: 500; letter-spacing: -.01em; line-height: 1; }
+  .lockup .mark { width: 2.3em; height: auto; }
+  .line { font-weight: 700; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+  .line em { font-style: normal; color: var(--mountain); }
+  .font-missing::before {
+    content: "FONT DID NOT LOAD"; position: fixed; inset: 0 0 auto; padding: 8px;
+    background: red; color: white; font: 700 24px sans-serif; text-align: center;
+  }
+</style>
+</head>
+<body>
+<main id="art"></main>
+<script>
+  // The mountain mark, with the lightning notch cut out (as in public/press).
+  let n = 0;
+  const mark = (w) => {
+    const id = `notch${n++}`;
+    return `<svg class="mark" viewBox="0 80 160 50" style="width:${w}px;height:auto">
+      <defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="80" width="160" height="50">
+        <rect x="0" y="80" width="160" height="50" fill="#fff"/>
+        <path d="M78 118 L84 105 L78 105 L84 95 L78 108 L82 108 L74 118 Z" fill="#000"/>
+      </mask></defs>
+      <g mask="url(#${id})">
+        <path d="M10 120 L35 95 L60 120 Z"/><path d="M40 120 L75 85 L110 120 Z"/>
+        <path d="M80 120 L120 80 L160 120 Z"/><rect x="0" y="124" width="160" height="6"/>
+      </g></svg>`;
+  };
+  const lockup = (size) => `<div class="lockup" style="font-size:${size}px">${mark(size * 2.3)}<span>Little Big Things</span></div>`;
+  const line = (size) => `<div class="line" style="font-size:${size}px">the little things <em>compound.</em></div>`;
+
+  // Sizes are each platform's recommended upload size. Content stays inside
+  // the area every platform shows (avatars: the circle; banners: the
+  // centre band that survives mobile crops and the overlapping profile photo).
+  const assets = {
+    "avatar-mountain": { w: 800, h: 800, mountain: true, html: () => mark(470) },
+    "avatar-paper":    { w: 800, h: 800, html: () => mark(470) },
+    // X header: the profile photo covers the bottom-left corner, so the
+    // lockup and line sit centred and a little high.
+    "x-header":        { w: 1500, h: 500, html: () => `<div class="stack" style="gap:36px;margin-top:-40px">${lockup(40)}${line(104)}</div>` },
+    // LinkedIn company cover: very short; the logo overlaps it on mobile.
+    "linkedin-cover":  { w: 1128, h: 191, html: () => line(64) },
+    // Facebook cover: phones crop the sides, so keep to the centre ~1100px.
+    "facebook-cover":  { w: 1640, h: 624, html: () => `<div class="stack" style="gap:40px">${lockup(44)}${line(112)}</div>` },
+    // YouTube banner: only the centre 1546×423 shows on every device.
+    "youtube-banner":  { w: 2560, h: 1440, html: () => `<div class="stack" style="gap:44px">${lockup(52)}${line(132)}</div>` },
+  };
+
+  const name = new URLSearchParams(location.search).get("a") ?? "avatar-mountain";
+  const a = assets[name];
+  document.documentElement.style.setProperty("--w", a.w + "px");
+  document.documentElement.style.setProperty("--h", a.h + "px");
+  if (a.mountain) document.body.classList.add("on-mountain");
+  document.getElementById("art").innerHTML = a.html();
+  Promise.all([document.fonts.load('700 40px "Söhne"'), document.fonts.load('500 40px "Söhne"')]).then(() => document.fonts.ready).then(() => {
+    if (!document.fonts.check('700 40px "Söhne"') || !document.fonts.check('500 40px "Söhne"')) document.body.classList.add("font-missing");
+  });
+</script>
+</body>
+</html>

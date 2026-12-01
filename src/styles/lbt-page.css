@@ -966,3 +966,4 @@
     :is(.press-logo-tile, .press-swatch).is-mountain { background: var(--color-mountain); }
     :is(.press-logo-tile, .press-swatch).is-paper { background: var(--color-paper); }
     :is(.press-logo-tile, .press-swatch).is-ink { background: var(--color-ink); }
+    .press-note--lead { margin-top: 0; }
