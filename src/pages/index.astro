@@ -1,14 +1,83 @@
 ---
 import { Picture } from "astro:assets";
 import MarketingLayout from "../layouts/MarketingLayout.astro";
-import photo from "../assets/photo-tim-christina.jpeg";
+import Mark from "../components/Mark.astro";
+// Client logos: one-colour SVGs (fill="currentColor"), named for the client.
+import TrustAndWill from "../assets/logos/trust-and-will.svg";
+import ThriveGlobal from "../assets/logos/thrive-global.svg";
+import Bonobos from "../assets/logos/bonobos.svg";
+import MolecularYou from "../assets/logos/molecular-you.svg";
+// Joopiter's mark is a detailed illustration (139 KB), too big to inline six
+// times like the others, so it loads once as an image file instead.
+import joopiterUrl from "../assets/logos/joopiter.svg?url";
+import JoopiterWordmark from "../assets/logos/joopiter-wordmark.svg";
+import timPhoto from "../assets/team/tim-frazer.jpg";
+import christinaPhoto from "../assets/team/christina-frazer.jpg";
+import helenPhoto from "../assets/team/helen-v-holmes.jpg";
 
 const year = new Date().getFullYear();
+
+// Draft copy for the revamp (Site Revamp Plan, Phase 3 page order). Anything
+// marked "pending" waits on Tim and Christina's answers at Review 2.
+const nav = [
+	{ href: "#work", label: "Work" },
+	{ href: "#services", label: "Services" },
+	{ href: "#team", label: "About" },
+	{ href: "#contact", label: "Contact" },
+];
+
+const ext = { target: "_blank", rel: "noopener" };
+
+// Headshot settings shared by every team photo (shown in black and white by CSS).
+const headshot = {
+	formats: ["avif", "webp"] as ("avif" | "webp")[],
+	widths: [240, 480],
+	sizes: "(max-width: 560px) calc(100vw - 48px), (max-width: 880px) calc((100vw - 64px) / 2), (max-width: 1400px) calc((100vw - 208px) / 3), 400px",
+	loading: "lazy" as const,
+	decoding: "async" as const,
+};
+
+// The rest of the team. Anyone without a photo shows their initials until
+// their headshot arrives. Roles in [brackets] are placeholders to confirm.
+const crew: { name: string; role: string; photo?: ImageMetadata; pos?: string }[] = [
+	{ name: "Helen V. Holmes", role: "AI enablement & Interfaces", photo: helenPhoto, pos: "28% 45%" },
+	{ name: "Chelsea Charles", role: "Executive Assistant" },
+	{ name: "Hentry Deane", role: "[Role]" },
+	{ name: "polycap", role: "[Role]" }, // Slack handle; swap in their name
+	{ name: "Skye", role: "Office dog · Head of Morale" },
+];
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+// The hero accent word, one span per letter for the weight sweep.
+const accent = [..."compound."];
+
+// Clients in the hero's logo ticker. A client with a logo component shows
+// its logo; the rest show their name as text until we have their files.
+// `height` overrides the default logo height where a mark looks too big;
+// `shift` nudges a logo up or down so its letters, not its box, sit on the
+// row's centre line; `style` adds any other one-off CSS.
+type TrustedClient = {
+	name: string;
+	Logo?: typeof TrustAndWill; // an inline SVG component
+	src?: string; // or an image URL, with its width / height ratio
+	ratio?: number;
+	height?: string;
+	shift?: string;
+	style?: string;
+};
+const trusted: TrustedClient[] = [
+	{ name: "Molecular You", Logo: MolecularYou, height: "0.85em", shift: "0.08em" }, // the Y hangs low, so the M centres a touch lower
+	{ name: "Trust & Will", Logo: TrustAndWill, height: "0.9em", shift: "-0.085em" }, // lowercase sits low in its box
+	{ name: "Thrive Global", Logo: ThriveGlobal, height: "0.85em" }, // all-caps mark: smaller to match by eye
+	{ name: "Bonobos", Logo: Bonobos, height: "0.62em" }, // heavy all-caps mark
+	{ name: "Joopiter", src: joopiterUrl, ratio: 681 / 149, height: "1.3em" }, // mark + wordmark lockup, as an image
+	{ name: "Amazon" }, // text until we have its logo file
+];
 ---
 
 <MarketingLayout
-	title="Little Big Things — Tim & Christina Frazer"
-	description="Data, AI, and software engineering consulting for founders and technical leaders. Tim & Christina Frazer work end-to-end—from data architecture to production code."
+	title="Little Big Things — Data & engineering consultancy"
+	description="A senior data and engineering team led by Tim & Christina Frazer. We own the problem from strategy through to production, and put AI to work where it saves real time. Start with a two-week diagnostic."
 	canonical="https://littlebigthings.co/"
 	preloadAccent
 >
@@ -19,20 +88,13 @@ const year = new Date().getFullYear();
   <header class="nav">
     <div class="container nav-inner">
       <a class="nav-mark" href="/" aria-label="Little Big Things — home">
-        <svg class="lbt-mark" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10 120 L35 95 L60 120 Z"/>
-          <path d="M40 120 L75 85 L110 120 Z"/>
-          <path d="M80 120 L120 80 L160 120 Z"/>
-          <rect x="0" y="124" width="160" height="6"/>
-          <path class="notch" d="M78 118 L84 105 L78 105 L84 95 L78 108 L82 108 L74 118 Z"/>
-        </svg>
+        <Mark />
         <span class="wm">Little Big Things</span>
       </a>
       <nav class="nav-links" aria-label="Main">
         <ul>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li class="nav-cta"><a class="btn btn-primary" href="#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
         </ul>
       </nav>
 
@@ -48,13 +110,11 @@ const year = new Date().getFullYear();
         </button>
         <nav class="menu-panel" id="menu-panel" aria-label="Main">
           <ul class="menu-links">
-            <li style="--i:0"><a href="#work">Work</a></li>
-            <li style="--i:1"><a href="#about">About</a></li>
-            <li style="--i:2"><a href="#contact">Contact</a></li>
+            {nav.map((l, i) => <li style={`--i:${i}`}><a href={l.href}>{l.label}</a></li>)}
           </ul>
           <ul class="menu-footer">
-            <li style="--i:0"><a href="mailto:tim@littlebigthings.co">tim@littlebigthings.co</a></li>
-            <li style="--i:1"><a href="https://littlebighumans.co" target="_blank" rel="noopener">Little Big Humans<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li style="--i:0"><a href="#contact">Book a call &rarr;</a></li>
+            <li style="--i:1"><a href="mailto:tim@littlebigthings.co">tim@littlebigthings.co</a></li>
           </ul>
         </nav>
       </div>
@@ -65,81 +125,264 @@ const year = new Date().getFullYear();
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="top">
-    <div class="stripes" aria-hidden="true"></div>
+    <!-- Spine: the cities, set vertically down the hero's left edge (wide screens only). -->
+    <div class="spine" aria-hidden="true">Philadelphia<span class="dot"></span>Vancouver<span class="dot"></span>London<span class="dot"></span>New York<span class="dot"></span>Denver</div>
 
     <div class="container hero-grid">
       <div>
+        <div class="eyebrow"><span class="bar"></span><span>Data · Engineering · AI</span></div>
+
         <h1 class="hero-headline">
           <span class="ln1">the li<span class="kern-tt">t</span>tle things</span>
-          <span class="ln2"><em><span class="visually-hidden"> compound.</span><span class="vf-letters" aria-hidden="true"><span style="--i:0">c</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">p</span><span style="--i:4">o</span><span style="--i:5">u</span><span style="--i:6">n</span><span style="--i:7">d</span><span style="--i:8">.</span></span></em></span>
+          <span class="ln2"><em data-trail><span class="visually-hidden"> compound.</span><span class="vf-letters" aria-hidden="true">{accent.map((ch, i) => <span style={`--i:${i}`}>{ch}</span>)}</span><span class="trail" aria-hidden="true"></span></em></span>
         </h1>
 
         <p class="hero-lede">
-          <strong>Little Big Things</strong> is a consulting and investing practice led by Tim &amp; Christina Frazer. We work end-to-end across data, AI, and software engineering&mdash;architecture through production code&mdash;for founders and technical leaders who need senior hands, not an agency.
+          <strong>Little Big Things</strong> is a data and engineering consultancy for founders and technical leaders who need senior hands. We own the problem from strategy through to production, and put AI to work where it saves your team real time.
         </p>
 
         <div class="hero-ctas">
-          <a class="btn btn-primary btn-lg" href="#contact">Get in touch <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-primary btn-lg" href="#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-ghost btn-lg" href="#work">See our work</a>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ===== WORK ===== -->
-  <section class="work" id="work">
-    <div class="container">
-      <div class="work-grid">
-        <div>
-          <div class="eyebrow"><span class="bar"></span><span>What we do</span></div>
-          <h2 class="section-title" style="margin-top: 14px;">End-to-end data &amp; engineering for companies that ship.</h2>
-        </div>
-        <div class="work-body">
-          <p>
-            We embed with your team and own the problem from data strategy through working code. That means architecture, pipelines, infrastructure, and the software that ties it together&mdash;not a slide deck.
-          </p>
-          <p>
-            Recent work includes end-to-end data architecture and development for <a href="https://molecularyou.com" target="_blank" rel="noopener">Molecular You<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://joopiter.com" target="_blank" rel="noopener">Joopiter<span class="visually-hidden"> (opens in a new tab)</span></a>, alongside longer relationships with teams at Amazon, Trust &amp; Will, Bonobos, and Thrive Global.
-          </p>
-          <p>
-            We also invest at pre-seed and seed&mdash;typically in technical founders building in spaces we understand. If that&rsquo;s you, we&rsquo;d like to hear about it.
-          </p>
+    <!-- Logo ticker. Names are set as text wordmarks until there are real
+         logo files (and each client's OK to show them). -->
+    <div class="logo-ticker" data-ticker>
+      <h2 class="visually-hidden">Trusted by</h2>
+      <ul class="visually-hidden">
+        {trusted.map(({ name }) => <li>{name}</li>)}
+      </ul>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          {[0, 1].map(() => (
+            <ul class="ticker-group">
+              {[...trusted, ...trusted, ...trusted].map(({ name, Logo, src, ratio, height, shift, style }, i) => <li class={i >= trusted.length ? "is-repeat" : undefined}>{(() => {
+                const css = [height && `height:${height}`, shift && `translate:0 ${shift}`, style].filter(Boolean).join(";") || undefined;
+                if (Logo) return <Logo class="ticker-logo" style={css} />;
+                if (src) return <img class="ticker-logo ticker-logo-img" src={src} alt="" width={Math.round(96 * (ratio ?? 1))} height="96" decoding="async" style={css} />;
+                return name;
+              })()}</li>)}
+            </ul>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about" style="background: color-mix(in srgb, var(--page-fg) 3%, var(--page-bg));">
+  <!-- ===== WHAT WE DO (FocusGrid) ===== -->
+  <section class="services" id="services">
     <div class="container">
-      <div class="about-grid">
-        <figure class="couple-photo">
-          <Picture
-            src={photo}
-            formats={["avif", "webp"]}
-            widths={[400, 720, 1080, 1440]}
-            width={1440}
-            sizes="(max-width: 720px) calc(100vw - 48px), (max-width: 880px) calc(100vw - 112px), (max-width: 1400px) calc((100vw - 176px) / 2.2), 556px"
-            alt="Tim & Christina Frazer"
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
+      <header class="section-head">
+        <div>
+          <div class="eyebrow"><span class="num">01</span><span class="bar"></span><span>What we do</span></div>
+          <h2 class="section-title">End-to-end data &amp; engineering for companies that ship.</h2>
+        </div>
+        <p class="section-kicker">
+          We have the skills to produce software that is fast, performant, and actually looks good. We create the kinds of products people actually want to open.
+        </p>
+      </header>
 
-        <article class="about-intro">
-          <div class="eyebrow"><span class="bar"></span><span>Who we are</span></div>
-          <h2 class="section-title">Tim &amp; Christina Frazer</h2>
-          <p>
-            Tim is a data and AI engineer who&rsquo;s spent the last fifteen years building analytics platforms, data infrastructure, and ML systems for startups and public companies. Christina is a systems engineer and researcher with deep experience in machine learning and scientific computing.
-          </p>
-          <p>
-            We lead every engagement ourselves. We stay small on purpose&mdash;two people who know each other&rsquo;s work inside out, pulling in trusted collaborators when a project calls for more hands.
-          </p>
-          <p>
-            We also host <a href="https://littlebighumans.co" target="_blank" rel="noopener"><em>Little Big Humans</em><span class="visually-hidden"> (opens in a new tab)</span></a>, a podcast about raising young kids with the research that backs it. Four kids, one dog, Philadelphia.
-          </p>
+      <div class="focus-grid">
+        <article class="focus-cell">
+          <!-- Lucide "chart-column" (ISC, lucide.dev) --><svg class="focus-icon" viewBox="2 2 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <h3 class="focus-name">Data</h3>
+          <p>Models, pipelines, and warehouses your team can build on, plus the governance that lets everyone trust their own dashboards again.</p>
+        </article>
+
+        <article class="focus-cell">
+          <!-- Lucide "workflow" (ISC, lucide.dev) --><svg class="focus-icon" viewBox="2 2 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg>
+          <h3 class="focus-name">Engineering</h3>
+          <p>The systems that hold the strategy up: backends, infrastructure, machine learning, and the internal tools people open every day.</p>
+        </article>
+
+        <article class="focus-cell">
+          <!-- Lucide "sparkles" (ISC, lucide.dev) --><svg class="focus-icon" viewBox="2 2 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+          <h3 class="focus-name">AI enablement</h3>
+          <p>Finding where AI saves real time, setting it up in the tools you already use, and teaching your team to use it with good judgement.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW WE WORK (ServiceStack as the engagement ladder) ===== -->
+  <section id="how">
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <div class="eyebrow"><span class="num">02</span><span class="bar"></span><span>How we work</span></div>
+          <h2 class="section-title">Starting small until we compound.</h2>
+        </div>
+        <p class="section-kicker">
+          Every engagement starts with a fixed scope and a fixed fee, so the first yes is an easy one. Each step leads to the next.
+        </p>
+      </header>
+
+      <!-- Prices: pending (lengths only until Tim and Christina decide). -->
+      <ol class="stack">
+        <li class="stack-row">
+          <div class="stack-num">01 / Start</div>
+          <h3 class="stack-h">Data &amp; AI Diagnostic<small>Two weeks, one working fix</small></h3>
+          <div class="stack-body">
+            <p>We review your data, infrastructure, and how you use AI today. You get a written plan and one working prototype or fix, not a slide deck.</p>
+          </div>
+          <div class="stack-meta"><b>2 weeks</b>Fixed fee</div>
+        </li>
+        <li class="stack-row">
+          <div class="stack-num">02 / Build</div>
+          <h3 class="stack-h">Build sprint<small>One system, shipped</small></h3>
+          <div class="stack-body">
+            <p>One scoped system taken all the way to production: designed, built, tested, and handed over with the runbook to match.</p>
+          </div>
+          <div class="stack-meta"><b>4&ndash;8 weeks</b>Fixed fee per sprint</div>
+        </li>
+        <li class="stack-row">
+          <div class="stack-num">03 / Embed</div>
+          <h3 class="stack-h">Embedded partner<small>Senior hands on your team</small></h3>
+          <div class="stack-body">
+            <p>We join your team across strategy, data, and code for as long as the work needs us, working in your tools and your rituals.</p>
+          </div>
+          <div class="stack-meta"><b>3+ months</b>Monthly retainer</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== SELECTED WORK (case-study cards) ===== -->
+  <section class="services" id="work">
+    <div class="container">
+      <div class="work-layout">
+        <header class="work-intro">
+          <div class="eyebrow"><span class="num">03</span><span class="bar"></span><span>Selected work</span></div>
+          <h2 class="section-title">What we&rsquo;ve built, and what it changed.</h2>
+          <p class="section-kicker">
+            Each write-up covers the problem, what we built, and the result in numbers, and every client signed off on theirs.
+          </p>
+        </header>
+
+        <!-- Case studies (Phase 4): likely Molecular You, Joopiter and Trust & Will.
+             Each tile is a link waiting for its page. When a case study is ready,
+             give its <a> an href, remove aria-disabled and the is-soon class, and
+             swap "Coming soon" for "Read the case study". Each client signs off first.
+             The logo is the heading; only the MY mark needs its name spelled out. -->
+        <ul class="case-grid">
+          <li>
+            <a class="case-card is-soon" aria-disabled="true">
+              <div class="case-top"><span class="case-num">01</span><span class="case-status">Coming soon <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
+              <div class="case-logo" aria-hidden="true"><MolecularYou style="height:1.75rem" /></div>
+              <h3 class="case-name">Molecular You</h3>
+            </a>
+          </li>
+          <li>
+            <a class="case-card is-soon" aria-disabled="true">
+              <div class="case-top"><span class="case-num">02</span><span class="case-status">Coming soon <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
+              <div class="case-logo" aria-hidden="true"><JoopiterWordmark style="height:1.125rem" /></div>
+              <h3 class="visually-hidden">Joopiter</h3>
+            </a>
+          </li>
+          <li>
+            <a class="case-card is-soon" aria-disabled="true">
+              <div class="case-top"><span class="case-num">03</span><span class="case-status">Coming soon <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
+              <div class="case-logo" aria-hidden="true"><TrustAndWill style="height:1.375rem" /></div>
+              <h3 class="visually-hidden">Trust &amp; Will</h3>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHO YOU WORK WITH (team) ===== -->
+  <section id="team">
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <div class="eyebrow"><span class="num">04</span><span class="bar"></span><span>Who you work with</span></div>
+          <h2 class="section-title">A small senior team.</h2>
+        </div>
+        <p class="section-kicker">
+          Tim and Christina founded Little Big Things in 2017 and lead every engagement. The people you meet on the first call are the people who do the work, with a trusted team when a project needs more hands.
+        </p>
+      </header>
+
+      <!-- Bios: roles and employers to confirm with Tim and Christina. -->
+      <div class="team-grid">
+        <article class="about-card">
+          <figure class="headshot"><Picture src={timPhoto} {...headshot} alt="Tim Frazer" style="object-position: 50% 20%" /></figure>
+          <div class="role">Co-founder · Data &amp; AI engineering</div>
+          <h3 class="name">Tim Frazer</h3>
+          <p>Self-taught engineer turned multi-time Director of Data Engineering. Currently at <strong>Trust &amp; Will</strong>; before that he ran data and analytics at <strong>Thrive Global</strong> and was a senior engineer at <strong>Bonobos</strong> through the Walmart acquisition.</p>
+          <p>Teaches data and Python at <strong>BrainStation</strong>, and writes <a href="https://selftaught.engineer" {...ext}>Self Taught Engineer<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+          <ul class="tags"><li>Data engineering</li><li>AI strategy</li><li>Technical due diligence</li></ul>
+        </article>
+
+        <article class="about-card">
+          <figure class="headshot"><Picture src={christinaPhoto} {...headshot} alt="Christina Frazer" style="object-position: 50% 40%" /></figure>
+          <div class="role">Co-founder · Systems, ML &amp; research</div>
+          <h3 class="name">Christina Frazer</h3>
+          <p>System Development Engineer at <strong>Amazon Web Services</strong>, with a PhD in Neurobiology from <strong>King&rsquo;s College London</strong>.</p>
+          <p>Before AWS she launched and ran <strong>The Lancet Digital Health</strong> as a senior editor. She brings research rigour to any work that touches health, life sciences, or evaluation.</p>
+          <ul class="tags"><li>Systems engineering</li><li>Machine learning</li><li>Research methods</li></ul>
+        </article>
+      </div>
+
+      <h3 class="crew-label">The rest of the team</h3>
+      <ul class="crew-grid">
+        {crew.map((m) => (
+          <li class="crew-card">
+            {m.photo ? (
+              <figure class="headshot"><Picture src={m.photo} {...headshot} sizes="(max-width: 880px) calc((100vw - 64px) / 2), (max-width: 1400px) calc((100vw - 184px) / 5), 240px" alt={m.name} style={`object-position: ${m.pos ?? "50% 50%"}`} /></figure>
+            ) : (
+              <div class="headshot is-placeholder" aria-hidden="true"><span>{initials(m.name)}</span></div>
+            )}
+            <div class="crew-name">{m.name}</div>
+            <div class="crew-role">{m.role}</div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== INVESTING ===== -->
+  <section class="services" id="investing">
+    <div class="container invest-grid">
+      <div>
+        <div class="eyebrow"><span class="num">05</span><span class="bar"></span><span>Investing</span></div>
+        <h2 class="section-title">We invest in technical founders.</h2>
+        <p class="invest-lede">
+          We write pre-seed and seed checks into companies building in spaces we know, and help with more than the money: introductions, hiring loops, and technical review.
+        </p>
+        <a class="btn btn-ghost btn-lg" href="mailto:tim@littlebigthings.co?subject=Investing%3A%20">Send us your deck <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <!-- Check size: pending (open question 4). -->
+      <dl class="invest-meta">
+        <div class="row"><dt>Stage</dt><dd>Pre-seed and seed</dd></div>
+        <div class="row"><dt>Founders</dt><dd>Technical, building what they know</dd></div>
+        <div class="row"><dt>Spaces</dt><dd>AI infrastructure, vertical AI for under-served industries, developer tools</dd></div>
+        <div class="row"><dt>Beyond the check</dt><dd>Intros, hiring, technical due diligence</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== WRITING AND LISTENING (Mountain band) ===== -->
+  <section class="band" id="writing">
+    <div class="stripes" aria-hidden="true"></div>
+    <div class="container band-grid">
+      <div>
+        <div class="eyebrow"><span class="num">06</span><span class="bar"></span><span>Writing and listening</span></div>
+        <h2>Not ready to talk? Read along.</h2>
+        <p>
+          Check out Self Taught Engineer, a newsletter and podcast about doing engineering work well without the usual path into it. It&rsquo;s the best way to see how we think before you book a call.
+        </p>
+        <a class="band-cta" href="https://selftaught.engineer" {...ext}>Subscribe on Substack <span class="arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+      <dl class="band-meta">
+        <div class="row"><dt>Newsletter</dt><dd><a href="https://selftaught.engineer" {...ext}>Self Taught Engineer<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
+        <div class="row"><dt>Podcast</dt><dd><a href="https://selftaught.engineer/podcast" {...ext}>Self-Taught with Tim Frazer<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
+        <div class="row"><dt>Listen</dt><dd><a href="https://selftaught.engineer/podcast" {...ext}>Substack<span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://podcasts.apple.com/us/podcast/self-taught-with-tim-frazer/id6789801608" {...ext}>Apple<span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://open.spotify.com/show/0347DnpT0JaTN9LJOSv4Xp" {...ext}>Spotify<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -147,10 +390,11 @@ const year = new Date().getFullYear();
   <section class="contact" id="contact">
     <div class="container contact-grid">
       <div>
-        <div class="eyebrow"><span class="bar"></span><span>Get in touch</span></div>
-        <h2 style="margin-top: 14px;">Tell us what you&rsquo;re <em>working on.</em></h2>
+        <div class="eyebrow"><span class="num">07</span><span class="bar"></span><span>Get in touch</span></div>
+        <h2 style="margin-top: 14px;">Tell us what you&rsquo;re trying to <em class="ship"><span class="visually-hidden">ship.</span><span class="vf-letters" aria-hidden="true">{[..."ship."].map((ch, i) => <span style={`--i:${i}`}>{ch}</span>)}</span></em></h2>
 
         <form class="contact-form" id="contact-form">
+          <p class="form-helper">A few lines is plenty. We reply within two business days.</p>
           <div class="row">
             <div class="field-group">
               <label for="cf-name">Name</label>
@@ -161,10 +405,36 @@ const year = new Date().getFullYear();
               <div class="field"><input id="cf-email" type="email" name="email" autocomplete="email" required /></div>
             </div>
           </div>
+          <div class="row">
+            <div class="field-group">
+              <label for="cf-stage">Company stage</label>
+              <div class="field">
+                <select id="cf-stage" name="stage">
+                  <option value="">Pick one</option>
+                  <option>Pre-seed or seed</option>
+                  <option>Series A or B</option>
+                  <option>Growth</option>
+                  <option>Established company</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="cf-timeline">Timeline</label>
+              <div class="field">
+                <select id="cf-timeline" name="timeline">
+                  <option value="">Pick one</option>
+                  <option>As soon as possible</option>
+                  <option>This quarter</option>
+                  <option>Next quarter</option>
+                  <option>Just exploring</option>
+                </select>
+              </div>
+            </div>
+          </div>
           <div class="field-group">
-            <label for="cf-message">Message</label>
+            <label for="cf-message">What&rsquo;s the problem?</label>
             <div class="field">
-              <textarea id="cf-message" rows="3" name="message" placeholder="What are you building? Where do you need help?"></textarea>
+              <textarea id="cf-message" rows="3" name="message" placeholder="What are you building, and where are you stuck?"></textarea>
             </div>
           </div>
           <div class="submit-row">
@@ -174,12 +444,32 @@ const year = new Date().getFullYear();
         </form>
       </div>
 
-      <div class="contact-aside">
+      <aside class="contact-aside" aria-label="Other ways to reach us">
         <div class="item">
           <div class="k">Email</div>
           <div class="v"><a href="mailto:tim@littlebigthings.co">tim@littlebigthings.co</a></div>
         </div>
-      </div>
+        <div class="item">
+          <div class="k">Investing</div>
+          <div class="v"><a href="#investing">Pitch us separately</a></div>
+        </div>
+        <div class="item">
+          <div class="k">Based</div>
+          <div class="v">Philadelphia · Vancouver · London · New York · Denver</div>
+        </div>
+        <div class="item">
+          <div class="k">Currently</div>
+          <div class="v muted">Booking new engagements for Q1 2027.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== CLOSER ===== -->
+  <section class="closer">
+    <div class="container closer-inner">
+      <p class="closer-lead">Small, specific work. Outsized results.</p>
+      <a class="btn btn-primary btn-lg" href="#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 
@@ -189,18 +479,21 @@ const year = new Date().getFullYear();
   <footer>
     <div class="container foot-grid">
       <div class="left nav-mark">
-        <svg class="lbt-mark" viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10 120 L35 95 L60 120 Z"/>
-          <path d="M40 120 L75 85 L110 120 Z"/>
-          <path d="M80 120 L120 80 L160 120 Z"/>
-          <rect x="0" y="124" width="160" height="6"/>
-          <path class="notch" d="M78 118 L84 105 L78 105 L84 95 L78 108 L82 108 L74 118 Z"/>
-        </svg>
+        <Mark />
         <span class="wm">Little Big Things</span>
       </div>
-      <div class="right">&copy; <span data-year>{year}</span> Little Big Things</div>
+      <nav class="foot-links" aria-label="Footer">
+        <ul>
+          {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="https://littlebighumans.co" {...ext}>Little Big Humans<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+      <div class="right">Est. 2017 · PHL · YVR · LDN · NYC · DEN<br />&copy; <span data-year>{year}</span> Little Big Things</div>
     </div>
   </footer>
+
+  <!-- Rocket cursor over "ship." (mouse and trackpad; see the script). -->
+  <span class="rocket-cursor" aria-hidden="true"><span class="rocket-cursor-glyph">🚀</span></span>
 
   <script>
     // Copyright year: the visitor's current year, so it never goes stale on a
@@ -250,41 +543,112 @@ const year = new Date().getFullYear();
       if (!menu.contains(e.relatedTarget as Node | null)) setMenu(false);
     });
 
-    // "compound." weight sweep on touch screens, where there's no hover:
-    // thicken letter by letter shortly after load, hold, then ease back.
-    // Tapping the word plays it again.
-    const accentWord = document.querySelector<HTMLElement>(".hero-headline em");
-    if (accentWord && matchMedia("(hover: none)").matches) {
-      const SWEEP_MS = 700 + 8 * 30; // per-letter duration + the last letter's delay
-      let timer: number | undefined;
-      const playSweep = () => {
-        window.clearTimeout(timer);
-        accentWord.classList.add("is-thick");
-        timer = window.setTimeout(() => accentWord.classList.remove("is-thick"), SWEEP_MS + 600);
+    // Accent-word weight sweep on touch screens, where there's no hover:
+    // thicken letter by letter, hold, then ease back. Tapping a word plays
+    // it again. "compound." also plays once shortly after load; "ship." is
+    // far down the page, so it waits for a tap.
+    if (matchMedia("(hover: none)").matches) {
+      const sweepable = (el: HTMLElement | null, onLoad: boolean) => {
+        if (!el) return;
+        const letters = el.querySelectorAll(".vf-letters > span").length;
+        const SWEEP_MS = 700 + letters * 30; // per-letter duration + the last letter's delay
+        let timer: number | undefined;
+        const play = () => {
+          window.clearTimeout(timer);
+          el.classList.add("is-thick");
+          timer = window.setTimeout(() => el.classList.remove("is-thick"), SWEEP_MS + 600);
+        };
+        if (onLoad) document.fonts.ready.then(() => window.setTimeout(play, 400));
+        el.addEventListener("click", play);
       };
-      document.fonts.ready.then(() => window.setTimeout(playSweep, 400));
-      accentWord.addEventListener("click", playSweep);
+      sweepable(document.querySelector<HTMLElement>(".hero-headline em"), true);
+      sweepable(document.querySelector<HTMLElement>(".contact h2 em.ship"), false);
     }
 
+    // Compounding trail on "compound." for mice and trackpads (touch screens
+    // get the sweep above instead): moving across the word drops Mountain
+    // squares, each a little bigger than the last, that drift up and fade.
+    // Sizes scale with the word, so the trail matches at every screen width.
+    // Off for reduced motion, where the normal cursor stays.
+    const trailWord = document.querySelector<HTMLElement>("[data-trail]");
+    const trailLayer = trailWord?.querySelector<HTMLElement>(".trail");
+    if (trailWord && trailLayer && matchMedia("(hover: hover) and (pointer: fine)").matches
+        && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      trailWord.classList.add("has-trail");
+      let lastX: number | null = null, lastY = 0, count = 0;
+      trailWord.addEventListener("pointerleave", () => { lastX = null; count = 0; });
+      trailWord.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const box = trailWord.getBoundingClientRect();
+        const x = e.clientX - box.left, y = e.clientY - box.top;
+        const em = parseFloat(getComputedStyle(trailWord).fontSize);
+        if (lastX !== null && Math.hypot(x - lastX, y - lastY) < em * 0.09) return;
+        lastX = x; lastY = y; count++;
+        const size = Math.min(em * (0.03 + count * 0.007), em * 0.19);
+        const square = document.createElement("span");
+        square.style.width = square.style.height = `${size}px`;
+        trailLayer.append(square);
+        const at = (lift: number) => `translate(${x - size / 2}px, ${y - size / 2 - lift}px)`;
+        square.animate(
+          [{ transform: at(0), opacity: 1 }, { transform: at(em * 0.11), opacity: 0 }],
+          { duration: 900, easing: "ease" },
+        ).onfinish = () => square.remove();
+      });
+    }
+
+    // Rocket cursor on "ship.": the pointer becomes a 🚀 that swaps in like a
+    // departures board (after fancycomponents.dev's letter swap): it rises
+    // into a clipped window on enter and slides up and out on leave. The CSS
+    // rocket image stays as the fallback if this script doesn't run.
+    const shipWord = document.querySelector<HTMLElement>(".contact h2 em.ship");
+    const rocket = document.querySelector<HTMLElement>(".rocket-cursor");
+    if (shipWord && rocket && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      shipWord.classList.add("has-rocket");
+      let leaving: number | undefined;
+      const place = (e: PointerEvent) => {
+        const half = rocket.offsetWidth / 2;
+        rocket.style.transform = `translate(${e.clientX - half}px, ${e.clientY - half}px)`;
+      };
+      shipWord.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        window.clearTimeout(leaving);
+        rocket.classList.remove("is-out");
+        if (!rocket.classList.contains("is-on")) {
+          rocket.classList.add("is-on");
+          place(e);
+          void rocket.offsetWidth; // start from below the window
+        }
+        rocket.classList.add("is-in");
+      });
+      shipWord.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") place(e); });
+      shipWord.addEventListener("pointerleave", () => {
+        rocket.classList.remove("is-in");
+        rocket.classList.add("is-out");
+        leaving = window.setTimeout(() => rocket.classList.remove("is-on", "is-out"), 200);
+      });
+    }
+
+    // Contact form: still a mailto link until the form service lands on main.
     const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
     contactForm?.addEventListener("submit", (event) => {
       event.preventDefault();
       const data = new FormData(contactForm);
-      const name = String(data.get("name") || "").trim();
-      const email = String(data.get("email") || "").trim();
-      const message = String(data.get("message") || "").trim();
-      const status = contactForm.querySelector<HTMLElement>(".submit-row small");
+      const get = (k: string) => String(data.get(k) || "").trim();
+      const name = get("name");
+      const status = contactForm.querySelector<HTMLElement>(".form-status");
       const button = contactForm.querySelector<HTMLButtonElement>("button[type='submit']");
 
       const subject = encodeURIComponent("Little Big Things — " + name);
       const body = encodeURIComponent([
         `Name: ${name}`,
-        `Email: ${email}`,
+        `Email: ${get("email")}`,
+        get("stage") ? `Stage: ${get("stage")}` : null,
+        get("timeline") ? `Timeline: ${get("timeline")}` : null,
         "",
-        message ? message : null,
-      ].filter(Boolean).join("\n"));
+        get("message") || null,
+      ].filter((line) => line !== null).join("\n"));
 
-      if (status) status.textContent = "Opening your email client\u2026";
+      if (status) status.textContent = "Opening your email client…";
       if (button) button.disabled = true;
       window.location.href = `mailto:tim@littlebigthings.co?subject=${subject}&body=${body}`;
     });

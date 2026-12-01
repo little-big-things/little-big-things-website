@@ -27,13 +27,14 @@
   font-display: swap;
 }
 
-/* ---------- Hero accent word: Overused Grotesk (SIL OFL 1.1) ----------
-   Variable (wght 200–900) so "compound." can animate its weight on hover.
-   Subset to the glyphs c d m n o p u . only (2 KB); licence in
+/* ---------- Accent words: Overused Grotesk (SIL OFL 1.1) ----------
+   Variable (wght 200–900) so "compound." (hero) and "ship." (contact) can
+   animate their weight on hover. Subset to the glyphs of those two words,
+   c d h i m n o p s u . (2.8 KB); licence in
    /fonts/OverusedGrotesk-OFL.txt. Source: github.com/RandomMaerks/Overused-Grotesk */
 @font-face {
   font-family: "Overused Grotesk";
-  src: url("/fonts/overused-grotesk-compound-var.woff2") format("woff2");
+  src: url("/fonts/overused-grotesk-accent-var.woff2") format("woff2");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -81,6 +82,11 @@
   --ink-80:  rgb(28 28 30 / .80);   /* primary body on paper */
   --paper-60: rgb(255 250 248 / .60);
   --paper-80: rgb(255 250 248 / .80);
+
+  /* Derived Mountain shade — 50% Mountain, 50% Ink (≈ #1B137D). Not a new
+     hue: two brand colors mixed. Used for the block left under a lifted
+     primary button. Pending Tim & Christina's OK. */
+  --mountain-deep: color-mix(in srgb, var(--color-mountain) 50%, var(--color-ink));
 
   /* =========================================================================
      SEMANTIC SURFACE/TEXT TOKENS — use these in components, not raw colors.
@@ -163,6 +169,13 @@
      ========================================================================= */
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-in:  cubic-bezier(.4, 0, 1, 1);
+  /* Strong ease-out for the hover lift (Emil Kowalski's UI curve): arrives
+     fast, settles softly. Lift in at --dur-lift-in, settle back at
+     --dur-lift-out, sink on press at --dur-press. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-lift-in:  150ms;
+  --dur-lift-out: 240ms;
+  --dur-press:    90ms;
   --dur-quick: 120ms;
   --dur-base:  200ms;
   --dur-slow:  360ms;

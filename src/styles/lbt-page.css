@@ -2,8 +2,9 @@
        LITTLE BIG THINGS — page styles
        Ported from design-handoff/Little Big Things.html. Keep that file as a
        read-only reference and make production changes here to avoid drift.
-       Only the paper theme ships; the ink and mountain themes and the unused
-       components (services, focus, podcast, closer…) live in the handoff file.
+       Only the paper theme ships; the ink and mountain themes live in the
+       handoff file. Website revamp: ships Spine, FocusGrid, ServiceStack (as the
+       engagement ladder), case cards, team cards, the Mountain band and a closer.
        ======================================================================== */
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -120,6 +121,9 @@
     @media (hover: hover) {
       .nav-links a:not(.btn):hover { opacity: 1; color: var(--page-accent); background: color-mix(in srgb, var(--page-fg) 6%, transparent); }
     }
+    /* "Book a call": the margin undoes the list's -12px edge pull, so the
+       button, not the padded link before it, sits on the container edge. */
+    .nav-links .nav-cta { margin: 0 12px 0 16px; }
 
     /* ---------- Side menu (phones, ≤720px) ----------
        After olivierlarose.com's "Awwwards side menu": a round button that grows
@@ -268,20 +272,40 @@
       font-size: 0.875rem; letter-spacing: -.005em;
     }
     .btn-primary { background: var(--page-accent); color: var(--page-accent-fg); }
-    .btn-primary:active { transform: translateY(1px); }
+    /* Hover lifts the button (primary and ghost alike) up and to the right
+       off a Mountain Deep block left at its resting spot: a flat shadow offset
+       back by the lift. Press sinks it back down. */
+    .btn-primary, .btn-ghost {
+      --lift-x: 3px;
+      --lift-y: 3px;
+      --lift-shadow: var(--mountain-deep);
+      box-shadow: 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow);
+      /* Leaving: settle back over --dur-lift-out. Entering is set on :hover. */
+      transition: box-shadow var(--dur-lift-out) var(--ease-out-strong), transform var(--dur-lift-out) var(--ease-out-strong), background var(--dur-base) var(--ease-out);
+    }
+    .btn-primary:active, .btn-ghost:active { transform: none; box-shadow: 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow); transition-duration: var(--dur-press); }
     .btn-ghost { background: var(--page-card-bg); color: var(--page-fg); border-color: var(--page-rule-strong); }
     .btn-lg { padding: 14px 22px; font-size: 1rem; }
-    .btn .arrow { display: inline-block; transition: transform var(--dur-base) var(--ease-out); }
+    .btn .arrow { display: inline-block; transition: transform var(--dur-lift-out) var(--ease-out-strong); }
     /* Hover styles only where a pointer can hover, so a tap on a phone
        doesn't leave the button looking hovered. */
     @media (hover: hover) {
-      .btn-primary:hover { box-shadow: var(--shadow-2); }
+      /* Three stepped shadow layers fill the corner between the button and
+         its resting spot, so it reads as a solid block rising. */
+      .btn-primary:hover:not(:active), .btn-ghost:hover:not(:active) {
+        transform: translate(var(--lift-x), calc(var(--lift-y) * -1));
+        box-shadow: calc(var(--lift-x) * -1 / 3) calc(var(--lift-y) / 3) 0 0 var(--lift-shadow), calc(var(--lift-x) * -2 / 3) calc(var(--lift-y) * 2 / 3) 0 0 var(--lift-shadow), calc(var(--lift-x) * -1) var(--lift-y) 0 0 var(--lift-shadow);
+        transition-duration: var(--dur-lift-in), var(--dur-lift-in), var(--dur-base);
+      }
       .btn-ghost:hover { background: color-mix(in srgb, var(--page-fg) 6%, var(--page-card-bg)); }
-      .btn:hover .arrow { transform: translateX(3px); }
+      .btn:hover .arrow { transform: translateX(3px); transition-duration: var(--dur-lift-in); }
     }
     /* Reduced motion: keep the colour and shadow fades, drop the movement. */
     @media (prefers-reduced-motion: reduce) {
-      .btn:hover .arrow, .btn-primary:active { transform: none; }
+      .btn:hover .arrow, .btn-primary:active, .btn-ghost:active,
+      .btn-primary:hover:not(:active), .btn-ghost:hover:not(:active) { transform: none; }
+      /* No lift, so the tint shows as a ring around the button instead. */
+      .btn-primary:hover:not(:active), .btn-ghost:hover:not(:active) { box-shadow: 0 0 0 3px var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow); }
     }
 
     /* ---------- Section scaffolding ---------- */
@@ -302,12 +326,11 @@
        Asymmetric — second line of headline indented hard.
        ======================================================================== */
     .hero {
-      padding: 88px 0 120px;
+      padding: 88px 0 0; /* the logo ticker sits flush on the next section */
       position: relative;
       /* No viewport min-height: with the hero footer from the handoff unused,
          it only left an empty band (243px at 1920×1080) under the buttons. */
     }
-    .hero .stripes { opacity: calc(var(--stripe-alpha) * 1.4); }
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -364,11 +387,19 @@
     }
     /* Touch screens can't hover, so a script plays the same sweep once after
        load (and again on tap) by toggling .is-thick. */
-    .hero-headline em.is-thick .vf-letters span { font-weight: 900; }
+    .hero-headline em.is-thick .vf-letters span, .contact h2 em.ship.is-thick .vf-letters span { font-weight: 900; }
     /* Reduced motion: the weight still changes, all at once and briefly. */
     @media (prefers-reduced-motion: reduce) {
       .vf-letters span { transition-duration: 150ms; transition-delay: 0s; }
     }
+
+    /* Compounding trail on "compound." (see the script): squares dropped
+       along the pointer's path, each bigger than the last. The script adds
+       .has-trail only for mice with motion allowed, so the cursor hides only
+       where the trail replaces it. */
+    .trail { position: absolute; inset: 0; pointer-events: none; }
+    .trail span { position: absolute; left: 0; top: 0; background: var(--page-accent); opacity: 0; }
+    .hero-headline em.has-trail { cursor: none; }
 
     .hero-lede {
       max-width: 640px;
@@ -394,67 +425,360 @@
     }
 
     /* ========================================================================
-       ABOUT — Tim & Christina split
+       SPINE — vertical type down the left edge, wide screens only.
        ======================================================================== */
-    /* Same columns and gap as .work-grid, so the sections share their edges. */
-    .about-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-      gap: 64px;
-      align-items: start;
+    /* Vertical type reading bottom to top, centred on the hero's height.
+       writing-mode keeps its box upright, so top/translate centre it simply. */
+    .spine {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      writing-mode: vertical-rl;
+      transform: translateY(-50%) rotate(180deg);
+      font-family: var(--font-ui);
+      font-size: 0.625rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--page-subtle);
+      white-space: nowrap;
+      pointer-events: none;
     }
-    @media (max-width: 880px) { .about-grid { grid-template-columns: 1fr; } }
-    .about-intro .section-title { margin: 14px 0 24px; }
-    .about-intro p {
-      font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6;
-      color: var(--page-muted); margin: 0 0 18px;
-      max-inline-size: 32em; /* ≈68 characters a line in Lora (its "0" is wide, so ch overshoots) */
+    .spine .dot {
+      display: inline-block;
+      width: 4px; height: 4px;
+      background: var(--page-accent);
+      margin: 12px 0;
     }
-    .about-intro p:last-child { margin-bottom: 0; }
-    .about-intro p strong { color: var(--page-fg); font-weight: 600; }
-    .about-intro p em { font-style: italic; }
-    @media (max-width: 880px) { .about-grid { gap: 32px; } }
-    /* Couple photo */
-    .couple-photo {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 7;
+    /* Only where the container's 56px gutter leaves it room. */
+    @media (max-width: 1100px) { .spine { display: none; } }
+
+    /* ---------- Logo ticker: client names scrolling under the hero ----------
+       Two identical groups side by side; the track slides left by one group
+       (50%) and loops, so the seam never shows. Each group repeats the names
+       three times so it is wider than a 2560px screen. */
+    .logo-ticker { position: relative; padding-top: 80px; }
+    @media (max-width: 880px) { .logo-ticker { padding-top: 56px; } }
+    /* The strip runs the full width of the page and sits flush on the
+       section below. */
+    .ticker {
       overflow: hidden;
-      border: 1px solid var(--page-rule-strong);
-      background: color-mix(in srgb, var(--page-fg) 6%, var(--page-bg));
-      margin: 0; /* clears the browser's 40px side margin on <figure> */
+      padding-block: 24px; /* equal above and below, so the row sits centred */
+      /* Names fade in and out at the edges instead of being cut off. */
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
     }
-    @media (min-width: 881px) { .couple-photo { aspect-ratio: 4 / 3; } }
-    .couple-photo img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: 50% 22%;
-      display: block;
-      filter: saturate(.96) contrast(1.02);
+    .ticker-track { display: flex; width: max-content; animation: ticker 240s linear infinite; }
+    .ticker-group { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+    /* Logos sit at about the text names' height and take their colour. */
+    .ticker-logo { display: block; height: 1.05em; width: auto; }
+    /* Image logos are drawn in Ink; 80% opacity matches the inline logos' Ink 80. */
+    .ticker-logo-img { opacity: .8; }
+    .ticker-group li {
+      padding-right: 72px; white-space: nowrap;
+      font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: -.01em;
+      color: var(--page-muted);
     }
-    @media (max-width: 720px) {
-      .couple-photo { aspect-ratio: 4 / 3; }
-      .couple-photo img { object-position: 50% 28%; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .logo-ticker:hover .ticker-track,
+    .logo-ticker:focus-within .ticker-track { animation-play-state: paused; }
+    /* Reduced motion: no scrolling; the four names sit in a still row. */
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; width: auto; }
+      .ticker-group + .ticker-group, .ticker-group li.is-repeat { display: none; }
+      .ticker-group { flex-wrap: wrap; row-gap: 8px; }
+      .ticker { mask-image: none; }
+    }
+
+    /* ---------- Section scaffolding (from the handoff) ---------- */
+    .eyebrow .num { color: var(--page-accent); font-weight: 500; }
+    .services { background: color-mix(in srgb, var(--page-fg) 3%, var(--page-bg)); }
+    .section-head {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 64px; align-items: end;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 880px) { .section-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; } }
+    .section-kicker {
+      font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6;
+      color: var(--page-muted); margin: 0; max-inline-size: 32em;
     }
 
     /* ========================================================================
-       WORK — lightweight consulting / investing mention
+       FOCUS GRID — the three disciplines, rising Mountain bars
        ======================================================================== */
-    .work {
+    .focus-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--page-rule);
     }
-    .work-grid {
+    @media (max-width: 880px) { .focus-grid { grid-template-columns: 1fr; } }
+    .focus-cell { padding: 48px 32px 56px 0; border-right: 1px solid var(--page-rule); }
+    .focus-cell:last-child { border-right: 0; }
+    .focus-cell:not(:first-child) { padding-left: 32px; }
+    @media (max-width: 880px) {
+      .focus-cell { border-right: 0; border-bottom: 1px solid var(--page-rule); padding: 36px 0; }
+      .focus-cell:not(:first-child) { padding-left: 0; }
+    }
+    /* One Lucide icon per discipline in Mountain, 32px square: "shapes" for
+       Design, "chart-column" for Data, "workflow" for Engineering. */
+    .focus-icon { display: block; height: 32px; width: 32px; margin-bottom: 24px; color: var(--page-accent); }
+    .focus-name {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(2rem, 3.4vw, 2.75rem);
+      line-height: 1.0; letter-spacing: -.014em;
+      margin: 0 0 18px;
+    }
+    .focus-cell p { font-family: var(--font-text); font-size: 1rem; line-height: 1.55; color: var(--page-muted); margin: 0; }
+    .about-card .tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin: 0; padding: 0; list-style: none;
+      font-family: var(--font-ui); font-size: 0.6875rem; letter-spacing: .04em; color: var(--page-muted);
+    }
+    .about-card .tags li { padding: 5px 10px; border: 1px solid var(--page-rule-strong); border-radius: var(--radius-pill); }
+
+
+    /* ========================================================================
+       SERVICE STACK — the engagement ladder
+       ======================================================================== */
+    .stack { border-top: 1px solid var(--page-rule); margin: 0; padding: 0; list-style: none; }
+    .stack-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1.1fr) minmax(0, 1.8fr) 120px;
+      gap: 32px; align-items: start;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--page-rule);
+    }
+    .stack-num {
+      font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--page-accent); font-weight: 500;
+      padding-top: 8px;
+    }
+    .stack-h {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      line-height: 1.05; letter-spacing: -.012em; margin: 0;
+    }
+    .stack-h small { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--page-muted); margin-top: 10px; font-family: var(--font-ui); }
+    .stack-body p { font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.55; color: var(--page-muted); margin: 0; padding-top: 8px; max-inline-size: 32em; }
+    .stack-meta { font-family: var(--font-ui); font-size: 0.75rem; color: var(--page-muted); padding-top: 12px; text-align: right; letter-spacing: .02em; }
+    .stack-meta b { display: block; color: var(--page-fg); font-weight: 500; font-size: 0.9375rem; letter-spacing: 0; margin-bottom: 4px; }
+    .stack-row:first-child .stack-h { color: var(--page-accent); }
+    @media (max-width: 880px) {
+      .stack-row { grid-template-columns: 1fr; gap: 12px; }
+      .stack-meta { text-align: left; padding-top: 0; }
+    }
+
+    /* ========================================================================
+       SELECTED WORK — case-study cards
+       ======================================================================== */
+    /* Heading and intro on the left; the tiles on the right, one across the
+       top and two below. Same columns and gap as .section-head. */
+    .work-layout {
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       gap: 64px; align-items: start;
     }
-    @media (max-width: 880px) { .work-grid { grid-template-columns: 1fr; gap: 24px; } }
-    .work-body p {
-      font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6;
-      color: var(--page-muted); margin: 0 0 18px;
-      max-inline-size: 32em; /* ≈68 characters a line in Lora (its "0" is wide, so ch overshoots) */
+    .work-intro .section-kicker { margin-top: 24px; }
+    .case-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+      margin: 0; padding: 0; list-style: none;
     }
-    /* Phones: 16px body gets lines closer to 40 characters (17px gave 33–39). */
-    @media (max-width: 720px) { .work-body p, .about-intro p { font-size: 1rem; } }
-    .work-body p:last-child { margin-bottom: 0; }
+    .case-grid > li:first-child { grid-column: 1 / -1; }
+    @media (max-width: 880px) {
+      .work-layout { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 560px) {
+      .case-grid { grid-template-columns: 1fr; }
+    }
+    /* Numbered index cards: number and status across the top, the client's
+       logo at the bottom. Each is a link to its case study; until the page
+       exists it's an <a> with no href (not focusable or clickable), marked
+       .is-soon so the status reads as greyed out. */
+    .case-card {
+      position: relative; height: 100%;
+      display: flex; flex-direction: column; gap: 10px;
+      min-height: 168px; padding: 20px 22px 22px;
+      background: var(--page-card-bg);
+      border: 1px solid var(--page-rule);
+      border-top: 4px solid var(--page-accent);
+      color: var(--page-fg); text-decoration: none;
+    }
+    .case-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      font-family: var(--font-ui); font-size: 0.6875rem; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .case-num { color: var(--page-accent); font-weight: 500; }
+    .case-status { color: var(--page-muted); }
+    .case-logo { margin-top: auto; display: flex; align-items: flex-end; color: var(--page-muted); }
+    .case-logo > * { display: block; width: auto; }
+    .case-name { margin: 0; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 400; color: var(--page-muted); }
+    /* Not ready yet: only "Coming soon" is faded, to 30%. On hover the card
+       lifts like the buttons, over a Mountain Deep block, "Coming soon" comes
+       up to full and its arrow nudges right. */
+    .case-card.is-soon .case-status { opacity: .3; transition: opacity var(--dur-lift-out) var(--ease-out-strong); }
+    .case-arrow { display: inline-block; transition: transform var(--dur-lift-out) var(--ease-out-strong); }
+    .case-card {
+      transition: transform var(--dur-lift-out) var(--ease-out-strong), box-shadow var(--dur-lift-out) var(--ease-out-strong);
+      /* Three 1px steps instead of one offset copy, so the corners between
+         the card and its old spot fill in diagonally, like a solid block. */
+      box-shadow: 0 0 0 0 var(--mountain-deep), 0 0 0 0 var(--mountain-deep), 0 0 0 0 var(--mountain-deep);
+    }
+    @media (hover: hover) {
+      .case-card:hover { transform: translate(3px, -3px); box-shadow: -1px 1px 0 0 var(--mountain-deep), -2px 2px 0 0 var(--mountain-deep), -3px 3px 0 0 var(--mountain-deep); transition-duration: var(--dur-lift-in); }
+      .case-card.is-soon:hover .case-status { opacity: 1; transition-duration: var(--dur-lift-in); }
+      .case-card:hover .case-arrow { transform: translateX(3px); transition-duration: var(--dur-lift-in); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .case-card:hover { transform: none; box-shadow: 0 0 0 3px var(--mountain-deep), 0 0 0 0 var(--mountain-deep), 0 0 0 0 var(--mountain-deep); }
+      .case-card:hover .case-arrow { transform: none; }
+    }
+
+    /* ========================================================================
+       TEAM — photo, then one card per person
+       ======================================================================== */
+    /* The two founders side by side, each with the headshot beside the bio.
+       Narrower screens stack the headshot above. */
+    .team-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px; align-items: start;
+    }
+    .team-grid .about-card { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); column-gap: 28px; align-content: start; }
+    .team-grid .about-card > * { grid-column: 2; }
+    .team-grid .about-card > .headshot { grid-column: 1; grid-row: 1 / span 20; margin: 0; }
+    @media (max-width: 1100px) {
+      .team-grid .about-card { display: block; }
+      .team-grid .about-card > .headshot { max-width: 320px; margin-bottom: 24px; }
+    }
+    @media (max-width: 720px) { .team-grid { grid-template-columns: 1fr; gap: 40px; } }
+    /* Headshots: square, black and white (the photos are colour; a filter
+       makes them match). Placeholders show initials on a light Ink tint. */
+    .headshot {
+      margin: 0 0 24px; aspect-ratio: 1 / 1; overflow: hidden;
+      background: color-mix(in srgb, var(--page-fg) 6%, var(--page-bg));
+    }
+    .headshot img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+    .headshot.is-placeholder { display: grid; place-items: center; }
+    .headshot.is-placeholder span {
+      font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.5rem);
+      letter-spacing: -.01em; color: var(--page-subtle);
+    }
+
+    /* The rest of the team: four smaller cards under the three bios. */
+    .crew-label {
+      margin: 72px 0 24px; padding-top: 24px; border-top: 1px solid var(--page-rule);
+      font-family: var(--font-ui); font-size: 0.6875rem; font-weight: 400; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--page-muted);
+    }
+    .crew-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px;
+      margin: 0; padding: 0; list-style: none;
+    }
+    @media (max-width: 1100px) { .crew-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .crew-card .headshot { margin-bottom: 14px; }
+    .crew-name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; }
+    .crew-role { font-family: var(--font-ui); font-size: 0.8125rem; color: var(--page-muted); margin-top: 4px; }
+
+    .about-card { border-top: 2px solid var(--page-accent); padding-top: 28px; }
+    .about-card .role {
+      font-family: var(--font-ui); font-size: 0.6875rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--page-muted); margin-bottom: 8px;
+    }
+    .about-card .name {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      line-height: 1.0; letter-spacing: -.018em;
+      margin: 0 0 20px;
+    }
+    .about-card p { font-family: var(--font-text); font-size: 1rem; line-height: 1.6; color: var(--page-muted); margin: 0 0 14px; }
+    .about-card p strong { color: var(--page-fg); font-weight: 600; }
+    .about-card p a { color: var(--page-fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    @media (hover: hover) { .about-card p a:hover { color: var(--page-accent); } }
+    .about-card .tags { margin-top: 20px; }
+
+    /* ========================================================================
+       INVESTING
+       ======================================================================== */
+    .invest-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 64px; align-items: end;
+    }
+    @media (max-width: 880px) { .invest-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .invest-lede {
+      font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6;
+      color: var(--page-muted); margin: 24px 0 32px; max-inline-size: 32em;
+    }
+    .invest-meta, .band-meta { margin: 0; font-family: var(--font-ui); font-size: 0.875rem; }
+    .invest-meta .row, .band-meta .row {
+      display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px;
+      padding: 14px 0; border-bottom: 1px solid var(--page-rule);
+    }
+    .invest-meta .row:first-child { border-top: 1px solid var(--page-rule); }
+    .invest-meta dt, .band-meta dt { font-size: 0.6875rem; letter-spacing: .18em; text-transform: uppercase; color: var(--page-muted); padding-top: 2px; }
+    .invest-meta dd, .band-meta dd { margin: 0; color: var(--page-fg); font-weight: 500; }
+
+    /* ========================================================================
+       WRITING AND LISTENING — the Mountain band
+       ======================================================================== */
+    .band { background: var(--page-accent); color: var(--page-accent-fg); overflow: hidden; }
+    .band .stripes { --stripe-color: var(--page-accent-fg); opacity: .06; }
+    .band :focus-visible { outline-color: var(--page-accent-fg); }
+    .band-grid {
+      position: relative;
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 64px; align-items: end;
+    }
+    @media (max-width: 880px) { .band-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .band .eyebrow, .band .eyebrow .num { color: var(--page-accent-fg); }
+    .band .eyebrow .bar { background: var(--page-accent-fg); }
+    body.lbh-baseline .band h2 {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+      line-height: 1.02; letter-spacing: -.016em;
+      margin: 14px 0 0; max-width: 16ch;
+      color: var(--page-accent-fg);
+      text-wrap: balance;
+    }
+    .band p {
+      font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6;
+      color: color-mix(in srgb, var(--page-accent-fg) 88%, transparent);
+      margin: 22px 0 0; max-inline-size: 32em;
+    }
+    .band-cta {
+      margin-top: 36px;
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-ui); font-weight: 500; font-size: 1rem;
+      padding: 14px 22px;
+      background: var(--page-accent-fg); color: var(--page-accent);
+      border-radius: var(--radius-md);
+      transition: box-shadow var(--dur-base) var(--ease-out);
+    }
+    .band-cta .arrow { transition: transform var(--dur-base) var(--ease-out); }
+    @media (hover: hover) {
+      .band-cta:hover { box-shadow: var(--shadow-2); }
+      .band-cta:hover .arrow { transform: translateX(3px); }
+    }
+    .band-meta { border-left: 1px solid color-mix(in srgb, var(--page-accent-fg) 35%, transparent); padding-left: 24px; }
+    .band-meta .row { border-bottom: 1px dashed color-mix(in srgb, var(--page-accent-fg) 30%, transparent); grid-template-columns: 110px minmax(0, 1fr); }
+    .band-meta .row:last-child { border-bottom: 0; }
+    .band-meta dt { color: color-mix(in srgb, var(--page-accent-fg) 85%, transparent); }
+    .band-meta dd { color: var(--page-accent-fg); }
+    /* Links on the band: a faint Paper underline that goes solid on hover. */
+    .band-meta a {
+      color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+      text-decoration-color: color-mix(in srgb, var(--page-accent-fg) 45%, transparent);
+      transition: text-decoration-color var(--dur-base) var(--ease-out);
+    }
+    @media (hover: hover) { .band-meta a:hover { text-decoration-color: currentColor; } }
+    @media (max-width: 880px) { .band-meta { border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--page-accent-fg) 35%, transparent); } }
+
+    /* ========================================================================
+       CLOSER — a last call to action before the footer
+       ======================================================================== */
+    .closer { border-top: 1px solid var(--page-rule); padding: 80px 0; overflow: hidden; }
+    .closer-inner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .closer-lead {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -.016em;
+      margin: 0; max-width: 20ch; text-wrap: balance;
+    }
 
     /* ========================================================================
        CONTACT
@@ -475,6 +799,36 @@
       text-wrap: balance; /* "on." no longer sits alone on the last line */
     }
     .contact h2 em { font-style: normal; color: var(--page-accent); }
+    /* "ship." turns the pointer into a rocket (an SVG drawing the visitor's own
+       emoji, so no emoji artwork is shipped). Falls back to the default arrow
+       where SVG cursors aren't supported. Mouse and trackpad only. */
+    /* "ship." gets the same weight sweep as "compound." (see .vf-letters):
+       set in Overused Grotesk, thickening letter by letter on hover. */
+    .contact h2 em.ship { font-family: "Overused Grotesk", var(--font-display); font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+    @media (hover: hover) and (pointer: fine) {
+      .contact h2 em.ship { cursor: url("/cursors/rocket.svg") 16 16, auto; }
+      .contact h2 em.ship:hover .vf-letters span { font-weight: 900; }
+    }
+    /* The live rocket (the script adds .has-rocket and hides the pointer).
+       A 2.25rem window with overflow hidden is the "board": the glyph waits
+       below it, rises in (.is-in) and leaves upward (.is-out). */
+    .contact h2 em.ship.has-rocket { cursor: none; }
+    .rocket-cursor {
+      position: fixed; left: 0; top: 0; z-index: 50; display: none;
+      width: 2.25rem; height: 2.25rem; overflow: hidden; pointer-events: none;
+      font-size: 1.75rem; line-height: 2.25rem; text-align: center;
+    }
+    .rocket-cursor.is-on { display: block; }
+    .rocket-cursor-glyph {
+      display: block; transform: translateY(100%);
+      transition: transform var(--dur-lift-out) var(--ease-out-strong);
+    }
+    .rocket-cursor.is-in .rocket-cursor-glyph { transform: translateY(0); }
+    .rocket-cursor.is-out .rocket-cursor-glyph { transform: translateY(-100%); transition-duration: var(--dur-lift-in); }
+    /* Reduced motion: the rocket just appears and disappears. */
+    @media (prefers-reduced-motion: reduce) {
+      .rocket-cursor-glyph, .rocket-cursor.is-in .rocket-cursor-glyph, .rocket-cursor.is-out .rocket-cursor-glyph { transform: none; transition: none; }
+    }
     .contact-form {
       padding-top: 28px;
       display: flex; flex-direction: column; gap: 18px;
@@ -488,6 +842,16 @@
       display: flex; align-items: center; gap: 10px;
       border-bottom: 1px solid var(--page-field-rule);
       padding-bottom: 10px;
+    }
+    .contact-form .form-helper { font-family: var(--font-ui); font-size: 0.875rem; color: var(--page-muted); margin: 0 0 6px; }
+    .contact-form .field select {
+      flex: 1; border: 0; outline: 0; background: transparent;
+      font-family: var(--font-ui); font-size: 1rem; color: var(--page-fg);
+      padding: 6px 24px 6px 0; appearance: none; border-radius: 0;
+      /* Chevron drawn in Ink 80 so it reads as part of the field. */
+      background-image: linear-gradient(45deg, transparent 50%, var(--page-muted) 50%), linear-gradient(-45deg, transparent 50%, var(--page-muted) 50%);
+      background-position: calc(100% - 9px) 55%, calc(100% - 4px) 55%;
+      background-size: 5px 5px; background-repeat: no-repeat;
     }
     .contact-form .field input,
     .contact-form .field textarea {
@@ -514,6 +878,7 @@
     .contact-aside .item .v { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 500; letter-spacing: -.004em; }
     .contact-aside .item .v a { border-bottom: 1px solid var(--page-rule-strong); padding-bottom: 2px; }
     @media (hover: hover) { .contact-aside .item .v a:hover { border-color: var(--page-accent); } }
+    .contact-aside .item .v.muted { font-family: var(--font-ui); font-weight: 400; font-size: 0.9375rem; color: var(--page-muted); }
 
     /* ========================================================================
        FOOTER
@@ -537,6 +902,10 @@
     /* The footer lockup reuses .nav-mark/.wm so it matches the header exactly;
        only its colour needs resetting from the footer's muted grey. */
     .foot-grid .left { color: var(--page-fg); }
+    .foot-links ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+    .foot-links a { display: inline-block; padding: 4px 0; }
+    @media (hover: hover) { .foot-links a:hover { color: var(--page-accent); } }
+    .foot-grid .right { line-height: 1.6; }
 
     /* ---------- Brand mark helper ---------- */
     .lbt-mark path { fill: var(--mark-color); }
