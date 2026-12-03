@@ -1,0 +1,16 @@
+---
+// The mountain mark. Decorative wherever it appears: the wordmark or a label
+// next to it carries the name.
+interface Props {
+	class?: string;
+}
+const { class: className = "lbt-mark" } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+	<path d="M10 120 L35 95 L60 120 Z" />
+	<path d="M40 120 L75 85 L110 120 Z" />
+	<path d="M80 120 L120 80 L160 120 Z" />
+	<rect x="0" y="124" width="160" height="6" />
+	<path class="notch" d="M78 118 L84 105 L78 105 L84 95 L78 108 L82 108 L74 118 Z" />
+</svg>
