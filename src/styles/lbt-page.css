@@ -1106,7 +1106,7 @@
     .case-result p { margin: 0; }
     .case-result-value { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 11vw, 9rem); line-height: .9; letter-spacing: -.03em; color: var(--page-accent-fg); }
     .case-result-label { flex: 1 1 16rem; max-inline-size: 22em; font-family: var(--font-ui); font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.45; color: rgb(255 250 248 / .8); }
-    .case-result.is-tbc .case-result-value { color: rgb(255 250 248 / .45); }
+    .case-result.is-tbc .case-result-value { color: rgb(255 250 248 / .55); } /* 3.5:1 on Mountain */
     .case-result.is-tbc .case-result-label { color: rgb(255 250 248 / .8); }
 
     .case-stat { max-inline-size: 38rem; margin: 48px auto 0; padding: 24px 0; border-top: 4px solid var(--page-accent); border-bottom: 1px solid var(--page-rule); }
