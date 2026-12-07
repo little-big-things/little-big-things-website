@@ -19,6 +19,8 @@ export type CaseFigure =
 	| { kind: "stat"; value: string; label: string }
 	| { kind: "quote" }; // grey box: a client quote to ask for at sign-off
 
+export type CaseResult = { value: string; label: string };
+
 export type CaseSection = {
 	/** Small label above the heading: the same four on every case study. */
 	label: string;
@@ -46,6 +48,9 @@ export type CaseStudy = {
 	facts: CaseFact[];
 	/** What the large image under the header should show. */
 	hero: string;
+	/** The headline outcome, in the full-width band under the hero image.
+	 *  A value in [brackets] is a placeholder still to be agreed. */
+	result: CaseResult;
 	/** Meta description and share text. */
 	summary: string;
 	sections: CaseSection[];
@@ -67,6 +72,7 @@ export const caseStudies: CaseStudy[] = [
 			{ label: "Stack", value: "Snowflake, dbt, AWS, Streamlit" },
 		],
 		hero: "Photo of the client’s team at work, or an abstract image of health data",
+		result: { value: "[Figure]", label: "[An outcome the client can substantiate]" },
 		sections: [
 			{
 				label: "The problem",
@@ -103,7 +109,6 @@ export const caseStudies: CaseStudy[] = [
 					"For the next phase, we proposed an AI agent that would answer those same business questions, held to the standard the apps had already set. Before it replaced any app, the team would inventory the questions, definitions and data sources it needed to match, start with a small set of real business questions, agree on what each metric meant, and benchmark the agent’s answers against known results.",
 				],
 				after: [
-					{ kind: "stat", value: "[Figure]", label: "[An outcome the client can substantiate]" },
 					{ kind: "image", caption: "Screenshot of a Streamlit app, with client permission and data blurred" },
 				],
 			},
@@ -130,6 +135,7 @@ export const caseStudies: CaseStudy[] = [
 			{ label: "Stack", value: "BigQuery, GA4" },
 		],
 		hero: "The client’s site across auctions, marketplace and merchandise",
+		result: { value: "within 2%", label: "BigQuery add-to-cart count against GA4, October 2025, after the rewrite" },
 		sections: [
 			{
 				label: "The problem",
@@ -168,9 +174,6 @@ export const caseStudies: CaseStudy[] = [
 					"We reported the cause to JOOPITER with the revised, cross-visit query. Their analyst reproduced the approach and confirmed closer alignment: in the October 1–31, 2025 comparison, the revised add-to-cart count was within 2% of GA4’s.",
 					"That was a reconciliation of one reporting step, not a conversion gain or a claim that the platform overhaul shipped.",
 				],
-				after: [
-					{ kind: "stat", value: "within 2%", label: "BigQuery add-to-cart count against GA4, October 2025, after the rewrite" },
-				],
 			},
 		],
 		draft: true,
@@ -198,6 +201,7 @@ export const caseStudies: CaseStudy[] = [
 			{ label: "Services", value: "Data strategy, team design, technical roadmap" },
 		],
 		hero: "Photo or illustration for estate planning and data",
+		result: { value: "[Figure]", label: "[A roadmap decision the client acted on, or its result]" },
 		sections: [
 			{
 				label: "The problem",
@@ -232,9 +236,6 @@ export const caseStudies: CaseStudy[] = [
 				heading: "A plan the team could act on",
 				paragraphs: [
 					"The client received a strategy it could use to decide what to build and how to organize the team.",
-				],
-				after: [
-					{ kind: "stat", value: "[Figure]", label: "[A roadmap decision the client acted on, or its result]" },
 				],
 			},
 		],

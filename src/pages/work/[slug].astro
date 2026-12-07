@@ -88,6 +88,13 @@ const isTbc = (v: string) => v.startsWith("[");
         <figure class="case-ph case-ph--hero"><figcaption>Image: {study.hero}</figcaption></figure>
       </div>
 
+      <section class="case-results" aria-label="Result">
+        <div class:list={["container case-result", { "is-tbc": isTbc(study.result.value) }]}>
+          <p class="case-result-value">{study.result.value}</p>
+          <p class="case-result-label">{study.result.label}</p>
+        </div>
+      </section>
+
       <div class="container case-story">
         {study.sections.map((s, i) => (
           <>

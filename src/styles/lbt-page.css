@@ -1098,6 +1098,17 @@
     @media (max-width: 720px) { .case-ph--hero { aspect-ratio: 4 / 3; } }
     .case-ph figcaption { max-inline-size: 28em; text-align: center; font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-muted); }
 
+    /* Result band: full-bleed Mountain under the hero image, one headline
+       number big in Paper with its label beside it. A placeholder
+       ([Figure]) is dimmed. */
+    .case-results { margin-top: 64px; padding-block: clamp(56px, 8vw, 112px); background: var(--page-accent); color: var(--page-accent-fg); }
+    .case-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px clamp(32px, 5vw, 64px); }
+    .case-result p { margin: 0; }
+    .case-result-value { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 11vw, 9rem); line-height: .9; letter-spacing: -.03em; color: var(--page-accent-fg); }
+    .case-result-label { flex: 1 1 16rem; max-inline-size: 22em; font-family: var(--font-ui); font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.45; color: rgb(255 250 248 / .8); }
+    .case-result.is-tbc .case-result-value { color: rgb(255 250 248 / .45); }
+    .case-result.is-tbc .case-result-label { color: rgb(255 250 248 / .8); }
+
     .case-stat { max-inline-size: 38rem; margin: 48px auto 0; padding: 24px 0; border-top: 4px solid var(--page-accent); border-bottom: 1px solid var(--page-rule); }
     .case-stat-value { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; letter-spacing: -.018em; color: var(--page-accent); }
     .case-stat-label { margin: 10px 0 0; font-family: var(--font-ui); font-size: 0.9375rem; color: var(--page-muted); }
