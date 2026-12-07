@@ -279,22 +279,41 @@
       --lift-x: 3px;
       --lift-y: 3px;
       --lift-shadow: var(--mountain-deep);
-      box-shadow: 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow);
+      /* Every state lists the same number of shadow layers, so box-shadow
+         can transition between them. */
+      --lift-rest: 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow);
+      box-shadow: var(--lift-rest);
       /* Leaving: settle back over --dur-lift-out. Entering is set on :hover. */
       transition: box-shadow var(--dur-lift-out) var(--ease-out-strong), transform var(--dur-lift-out) var(--ease-out-strong), background var(--dur-base) var(--ease-out);
     }
-    .btn-primary:active, .btn-ghost:active { transform: none; box-shadow: 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow); transition-duration: var(--dur-press); }
+    .btn-primary:active, .btn-ghost:active { transform: none; box-shadow: var(--lift-rest); transition-duration: var(--dur-press); }
     .btn-ghost { background: var(--page-card-bg); color: var(--page-fg); border-color: var(--page-rule-strong); }
     .btn-lg { padding: 14px 22px; font-size: 1rem; }
     .btn .arrow { display: inline-block; transition: transform var(--dur-lift-out) var(--ease-out-strong); }
     /* Hover styles only where a pointer can hover, so a tap on a phone
        doesn't leave the button looking hovered. */
     @media (hover: hover) {
-      /* Three stepped shadow layers fill the corner between the button and
-         its resting spot, so it reads as a solid block rising. */
+      /* Twelve shadow layers, each a quarter-pixel further back, fill the
+         corner between the button and its resting spot so it reads as a
+         solid block rising. Quarter-pixel steps blend into a smooth diagonal
+         (three 1px steps showed as a jagged staircase). Shadows rather than
+         the clip-path the work cards use, so the block keeps the button's
+         rounded corners. */
       .btn-primary:hover:not(:active), .btn-ghost:hover:not(:active) {
         transform: translate(var(--lift-x), calc(var(--lift-y) * -1));
-        box-shadow: calc(var(--lift-x) * -1 / 3) calc(var(--lift-y) / 3) 0 0 var(--lift-shadow), calc(var(--lift-x) * -2 / 3) calc(var(--lift-y) * 2 / 3) 0 0 var(--lift-shadow), calc(var(--lift-x) * -1) var(--lift-y) 0 0 var(--lift-shadow);
+        box-shadow:
+          calc(var(--lift-x) * -1 / 12) calc(var(--lift-y) * 1 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -2 / 12) calc(var(--lift-y) * 2 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -3 / 12) calc(var(--lift-y) * 3 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -4 / 12) calc(var(--lift-y) * 4 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -5 / 12) calc(var(--lift-y) * 5 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -6 / 12) calc(var(--lift-y) * 6 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -7 / 12) calc(var(--lift-y) * 7 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -8 / 12) calc(var(--lift-y) * 8 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -9 / 12) calc(var(--lift-y) * 9 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -10 / 12) calc(var(--lift-y) * 10 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -11 / 12) calc(var(--lift-y) * 11 / 12) 0 0 var(--lift-shadow),
+          calc(var(--lift-x) * -12 / 12) calc(var(--lift-y) * 12 / 12) 0 0 var(--lift-shadow);
         transition-duration: var(--dur-lift-in), var(--dur-lift-in), var(--dur-base);
       }
       .btn-ghost:hover { background: color-mix(in srgb, var(--page-fg) 6%, var(--page-card-bg)); }
@@ -306,7 +325,7 @@
       .btn:hover .arrow, .btn-primary:active, .btn-ghost:active,
       .btn-primary:hover:not(:active), .btn-ghost:hover:not(:active) { transform: none; }
       /* No lift, so the tint shows as a ring around the button instead. */
-      .btn-primary:hover:not(:active), .btn-ghost:hover:not(:active) { box-shadow: 0 0 0 3px var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow); }
+      .btn-primary:hover:not(:active), .btn-ghost:hover:not(:active) { box-shadow: 0 0 0 3px var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow), 0 0 0 0 var(--lift-shadow); }
     }
 
     /* ---------- Section scaffolding ---------- */
@@ -595,11 +614,18 @@
     .case-card {
       position: relative; height: 100%;
       display: flex; flex-direction: column; gap: 10px;
-      min-height: 168px; padding: 20px 22px 22px;
+      min-height: 168px; padding: 23px 22px 22px;
       background: var(--page-card-bg);
       border: 1px solid var(--page-rule);
-      border-top: 4px solid var(--page-accent);
       color: var(--page-fg); text-decoration: none;
+    }
+    /* The Mountain bar across the top. Drawn over the top border, and over
+       the side borders' top 4px, rather than as a 4px border-top: a thick
+       top border meets the 1px grey side borders on a mitred corner, which
+       left a pale hairline beside the bar when the card lifts. */
+    .case-card::before {
+      content: ""; position: absolute; inset: -1px -1px auto; height: 4px;
+      background: var(--page-accent);
     }
     .case-top {
       display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
@@ -609,25 +635,40 @@
     .case-status { color: var(--page-muted); }
     .case-logo { margin-top: auto; display: flex; align-items: flex-end; color: var(--page-muted); }
     .case-logo > * { display: block; width: auto; }
+    .case-card-title { margin: 4px 0 0; font-family: var(--font-ui); font-weight: 500; font-size: 1rem; line-height: 1.3; color: var(--page-fg); text-wrap: balance; }
     .case-name { margin: 0; font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 400; color: var(--page-muted); }
     /* Not ready yet: only "Coming soon" is faded, to 30%. On hover the card
        lifts like the buttons, over a Mountain Deep block, "Coming soon" comes
        up to full and its arrow nudges right. */
     .case-card.is-soon .case-status { opacity: .3; transition: opacity var(--dur-lift-out) var(--ease-out-strong); }
     .case-arrow { display: inline-block; transition: transform var(--dur-lift-out) var(--ease-out-strong); }
-    .case-card {
-      transition: transform var(--dur-lift-out) var(--ease-out-strong), box-shadow var(--dur-lift-out) var(--ease-out-strong);
-      /* Three 1px steps instead of one offset copy, so the corners between
-         the card and its old spot fill in diagonally, like a solid block. */
-      box-shadow: 0 0 0 0 var(--mountain-deep), 0 0 0 0 var(--mountain-deep), 0 0 0 0 var(--mountain-deep);
+    .case-card { transition: transform var(--dur-lift-out) var(--ease-out-strong); }
+    /* The Mountain Deep block the card lifts off: an L-shaped strip down the
+       left and along the bottom, with true diagonal ends, drawn with
+       clip-path so the diagonals are anti-aliased. (Stacked 1px box-shadows
+       made the same shape out of 1px stair steps, which looked jagged
+       against the blue top bar.) The pseudo-element covers the card's border
+       box plus the 3px lift to the left and below; at rest the clip
+       collapses onto the card's edges, so nothing shows. */
+    .case-card::after {
+      content: ""; position: absolute; inset: -1px -1px -4px -4px; pointer-events: none;
+      background: var(--mountain-deep);
+      clip-path: polygon(3px 0, 3px 0, 3px calc(100% - 3px), 100% calc(100% - 3px), 100% calc(100% - 3px), 3px calc(100% - 3px));
+      transition: clip-path var(--dur-lift-out) var(--ease-out-strong);
     }
     @media (hover: hover) {
-      .case-card:hover { transform: translate(3px, -3px); box-shadow: -1px 1px 0 0 var(--mountain-deep), -2px 2px 0 0 var(--mountain-deep), -3px 3px 0 0 var(--mountain-deep); transition-duration: var(--dur-lift-in); }
+      .case-card:hover { transform: translate(3px, -3px); transition-duration: var(--dur-lift-in); }
+      .case-card:hover::after {
+        clip-path: polygon(3px 0, 0 3px, 0 100%, calc(100% - 3px) 100%, 100% calc(100% - 3px), 3px calc(100% - 3px));
+        transition-duration: var(--dur-lift-in);
+      }
       .case-card.is-soon:hover .case-status { opacity: 1; transition-duration: var(--dur-lift-in); }
       .case-card:hover .case-arrow { transform: translateX(3px); transition-duration: var(--dur-lift-in); }
     }
+    /* Reduced motion: no lift, so the block shows as a ring instead. */
     @media (prefers-reduced-motion: reduce) {
-      .case-card:hover { transform: none; box-shadow: 0 0 0 3px var(--mountain-deep), 0 0 0 0 var(--mountain-deep), 0 0 0 0 var(--mountain-deep); }
+      .case-card:hover { transform: none; box-shadow: 0 0 0 3px var(--mountain-deep); }
+      .case-card:hover::after { clip-path: polygon(3px 0, 3px 0, 3px calc(100% - 3px), 100% calc(100% - 3px), 100% calc(100% - 3px), 3px calc(100% - 3px)); }
       .case-card:hover .case-arrow { transform: none; }
     }
 
@@ -967,3 +1008,88 @@
     :is(.press-logo-tile, .press-swatch).is-paper { background: var(--color-paper); }
     :is(.press-logo-tile, .press-swatch).is-ink { background: var(--color-ink); }
     .press-note--lead { margin-top: 0; }
+
+    /* ========================================================================
+       CASE STUDY PAGES (/work/<slug>) — reuse the press page's label-left,
+       text-right blocks.
+       ======================================================================== */
+    .case-hero { padding: 72px 0 64px; }
+    @media (max-width: 720px) { .case-hero { padding: 48px 0; } }
+    .case-back {
+      display: flex; width: fit-content; gap: 8px; margin-bottom: 40px;
+      font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-muted); text-decoration: none;
+    }
+    .case-back .arrow { display: inline-block; transition: transform var(--dur-lift-out) var(--ease-out-strong); }
+    @media (hover: hover) {
+      .case-back:hover { color: var(--page-accent); }
+      .case-back:hover .arrow { transform: translateX(-3px); transition-duration: var(--dur-lift-in); }
+    }
+    .case-title { font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.05; max-inline-size: 17em; margin-top: 24px; }
+    .case-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+    .case-client {
+      font-family: var(--font-display);
+      font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; letter-spacing: 0; color: var(--page-accent);
+    }
+    .case-next-link { display: grid; gap: 8px; color: var(--page-fg); text-decoration: none; }
+    .case-next-label { font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-subtle); }
+    .case-next-name { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: var(--lh-h2); }
+    .case-next-name .arrow { display: inline-block; color: var(--page-accent); transition: transform var(--dur-lift-out) var(--ease-out-strong); }
+    @media (hover: hover) {
+      .case-next-link:hover .case-next-name { color: var(--page-accent); }
+      .case-next-link:hover .arrow { transform: translateX(4px); transition-duration: var(--dur-lift-in); }
+    }
+    .case-cta p { font-family: var(--font-text); color: var(--page-muted); margin: 0 0 16px; }
+    @media (prefers-reduced-motion: reduce) {
+      .case-back:hover .arrow, .case-next-link:hover .arrow { transform: none; }
+    }
+
+    .case-hero-logo { color: var(--page-fg); }
+    .case-hero-logo > * { display: block; width: auto; }
+
+    /* ---------- Case study layout (thoughtbot-style mock-up) ---------- */
+    .case-hero { padding-bottom: 48px; }
+    .case-intro {
+      display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 64px; align-items: start; margin-top: 40px;
+    }
+    @media (max-width: 880px) { .case-intro { grid-template-columns: 1fr; gap: 32px; } }
+    .case-lede { font-family: var(--font-text); font-size: 1.25rem; line-height: 1.55; color: var(--page-muted); margin: 0; max-inline-size: 30em; }
+    .case-facts { margin: 0; border-top: 1px solid var(--page-rule); }
+    .case-facts > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--page-rule); }
+    .case-facts dt { font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-subtle); }
+    .case-facts dd { margin: 0; font-family: var(--font-ui); font-size: 0.9375rem; }
+    .is-tbc, .case-stat.is-tbc .case-stat-value { color: var(--page-subtle); font-style: normal; }
+
+    /* Reading column, with figures a little wider than the text. */
+    .case-story { max-width: 880px; padding-top: 24px; padding-bottom: 96px; }
+    .case-section { padding: 0; max-inline-size: 38rem; margin: 64px auto 0; }
+    .case-label { margin: 0 0 10px; font-family: var(--font-ui); font-size: 0.6875rem; letter-spacing: .18em; text-transform: uppercase; color: var(--page-accent); }
+    .case-h2 { margin: 0 0 20px; font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: var(--tr-h2); text-wrap: balance; }
+    .case-section p:not(.case-label) { font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.65; margin: 0; }
+    .case-section p:not(.case-label) + p { margin-top: 1em; }
+
+    /* Grey placeholder boxes for images we still need. */
+    .case-ph {
+      margin: 56px 0 0; aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 24px;
+      background: var(--ink-12); border: 1px dashed var(--ink-20);
+    }
+    .case-ph--hero { margin-top: 0; aspect-ratio: 21 / 9; }
+    @media (max-width: 720px) { .case-ph--hero { aspect-ratio: 4 / 3; } }
+    .case-ph figcaption { max-inline-size: 28em; text-align: center; font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-muted); }
+
+    .case-stat { max-inline-size: 38rem; margin: 48px auto 0; padding: 24px 0; border-top: 4px solid var(--page-accent); border-bottom: 1px solid var(--page-rule); }
+    .case-stat-value { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1; letter-spacing: -.018em; color: var(--page-accent); }
+    .case-stat-label { margin: 10px 0 0; font-family: var(--font-ui); font-size: 0.9375rem; color: var(--page-muted); }
+
+
+    /* Homepage card for an anonymous case study: its description stands in for the logo. */
+    .case-anon { display: block; font-family: var(--font-ui); font-weight: 500; font-size: 1.0625rem; color: var(--page-muted); }
+
+    /* ---------- Client testimonial: a Mountain block, wider than the text ---------- */
+    .cq { margin: 64px 0 0; padding: clamp(32px, 6vw, 64px); background: var(--page-accent); color: var(--page-accent-fg); }
+    .cq blockquote { margin: 0; }
+    .cq blockquote p { margin: 0; font-family: var(--font-text); font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.45; max-inline-size: 30em; color: var(--page-accent-fg); }
+    .cq figcaption { display: flex; align-items: center; gap: 12px; margin-top: 20px; font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-accent-fg); }
+    .cq-who b { display: block; font-weight: 500; }
+    .cq-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgb(255 250 248 / .25); flex: none; }
+    .cq :focus-visible { outline-color: var(--page-accent-fg); }

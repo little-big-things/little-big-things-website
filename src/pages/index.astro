@@ -10,11 +10,12 @@ import MolecularYou from "../assets/logos/molecular-you.svg";
 // Joopiter's mark is a detailed illustration (139 KB), too big to inline six
 // times like the others, so it loads once as an image file instead.
 import joopiterUrl from "../assets/logos/joopiter.svg?url";
-import JoopiterWordmark from "../assets/logos/joopiter-wordmark.svg";
 import timPhoto from "../assets/team/tim-frazer.jpg";
 import christinaPhoto from "../assets/team/christina-frazer.jpg";
 import helenPhoto from "../assets/team/helen-v-holmes.jpg";
 import chelseaPhoto from "../assets/team/chelsea-charles.jpg";
+import { caseStudies, liveCaseStudies } from "../data/case-studies";
+import { caseLogos } from "../data/case-logos";
 
 
 // Draft copy for the revamp (Site Revamp Plan, Phase 3 page order). Anything
@@ -259,33 +260,35 @@ const trusted: TrustedClient[] = [
           </p>
         </header>
 
-        <!-- Case studies (Phase 4): likely Molecular You, Joopiter and Trust & Will.
-             Each tile is a link waiting for its page. When a case study is ready,
-             give its <a> an href, remove aria-disabled and the is-soon class, and
-             swap "Coming soon" for "Read the case study". Each client signs off first.
-             The logo is the heading; only the MY mark needs its name spelled out. -->
+        <!-- Case studies: copy and publish status live in src/data/case-studies.ts.
+             A card links to its page when that page is in this build (always in
+             dev, only once signed off in production); otherwise it's an <a> with
+             no href, marked "Coming soon". The logo is the heading; only the MY
+             mark needs its name spelled out. -->
         <ul class="case-grid">
-          <li>
-            <a class="case-card is-soon" aria-disabled="true">
-              <div class="case-top"><span class="case-num">01</span><span class="case-status">Coming soon <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
-              <div class="case-logo" aria-hidden="true"><MolecularYou style="height:1.75rem" /></div>
-              <h3 class="case-name">Molecular You</h3>
-            </a>
-          </li>
-          <li>
-            <a class="case-card is-soon" aria-disabled="true">
-              <div class="case-top"><span class="case-num">02</span><span class="case-status">Coming soon <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
-              <div class="case-logo" aria-hidden="true"><JoopiterWordmark style="height:1.125rem" /></div>
-              <h3 class="visually-hidden">Joopiter</h3>
-            </a>
-          </li>
-          <li>
-            <a class="case-card is-soon" aria-disabled="true">
-              <div class="case-top"><span class="case-num">03</span><span class="case-status">Coming soon <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
-              <div class="case-logo" aria-hidden="true"><TrustAndWill style="height:1.375rem" /></div>
-              <h3 class="visually-hidden">Trust &amp; Will</h3>
-            </a>
-          </li>
+          {caseStudies.map((study, i) => {
+            const live = liveCaseStudies.includes(study);
+            const { Logo, height = 0, showName = false } = caseLogos[study.slug] ?? {};
+            return (
+              <li>
+                <a class:list={["case-card", { "is-soon": !live }]} href={live ? `/work/${study.slug}` : undefined} aria-disabled={live ? undefined : "true"}>
+                  <div class="case-top"><span class="case-num">{String(i + 1).padStart(2, "0")}</span><span class="case-status">{live ? "Read the case study" : "Coming soon"} <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
+                  {study.anonymous ? (
+                    <>
+                      <div class="case-logo" aria-hidden="true"><span class="case-anon">{study.anonName}</span></div>
+                      <h3 class="visually-hidden">{study.anonName}</h3>
+                    </>
+                  ) : (
+                    <>
+                      <div class="case-logo" aria-hidden="true">{Logo && <Logo style={`height:${height}rem`} />}</div>
+                      <h3 class={showName ? "case-name" : "visually-hidden"}>{study.client}</h3>
+                    </>
+                  )}
+                  {live && <p class="case-card-title">{study.title}</p>}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>
