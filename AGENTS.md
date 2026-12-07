@@ -36,7 +36,7 @@ Use Node.js 22.23.4+ (required by Astro 7) and pnpm 11.
 
 ## Case studies
 
-- `draft: true` pages build only in `pnpm dev`. Production skips them, and their homepage card stays on "Coming soon". Set `draft: false` only once the client has signed off, then add the page to `public/sitemap.xml`.
+- `draft: true` pages build in `pnpm dev` and on Cloudflare branch previews (any branch but `main`; the preview URLs are public). Production and `pnpm deploy` skip them, and their homepage card stays on "Coming soon". Set `draft: false` only once the client has signed off, then add the page to `public/sitemap.xml`.
 - `anonymous: true` publishes without the client's name or logo: the page, card, URL and share text use `anonName`, and mentions in the copy read "the client".
 - The repo is public, so anything committed is published, drafts included. For an anonymous case study, write the source anonymously too: the slug, `client`, the copy, `checks` and commit messages carry no real name, and `case-logos.ts` has no entry for it.
 
