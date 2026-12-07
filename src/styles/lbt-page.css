@@ -1045,15 +1045,21 @@
       font-family: var(--font-display);
       font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; letter-spacing: 0; color: var(--page-accent);
     }
+    /* Previous on the left, next on the right (pushed there even when the
+       first case study has no previous one). */
+    .case-next-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; }
     .case-next-link { display: grid; gap: 8px; color: var(--page-fg); text-decoration: none; }
+    .case-next-link--next { margin-left: auto; text-align: right; }
     .case-next-label { font-family: var(--font-ui); font-size: var(--fs-caption); color: var(--page-subtle); }
     .case-next-name { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: var(--lh-h2); }
     .case-next-name .arrow { display: inline-block; color: var(--page-accent); transition: transform var(--dur-lift-out) var(--ease-out-strong); }
     @media (hover: hover) {
       .case-next-link:hover .case-next-name { color: var(--page-accent); }
       .case-next-link:hover .arrow { transform: translateX(4px); transition-duration: var(--dur-lift-in); }
+      .case-next-link--prev:hover .arrow { transform: translateX(-4px); }
     }
-    .case-cta p { font-family: var(--font-text); color: var(--page-muted); margin: 0 0 16px; }
+    .case-cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; text-align: center; }
+    .case-cta p { font-family: var(--font-text); font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--page-fg); margin: 0; }
     @media (prefers-reduced-motion: reduce) {
       .case-back:hover .arrow, .case-next-link:hover .arrow { transform: none; }
     }

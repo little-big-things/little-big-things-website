@@ -23,8 +23,10 @@ const index = caseStudies.indexOf(study);
 const { Logo, height: logoHeight = 0, showName = false } = caseLogos[study.slug] ?? {};
 const num = String(index + 1).padStart(2, "0");
 
-// The next case study with a page in this build, wrapping round to the first.
+// The case studies either side with a page in this build. The first has no
+// previous one; the last one's next wraps round to the first.
 const others = liveCaseStudies.filter((c) => c !== study);
+const prev = others.findLast((c) => caseStudies.indexOf(c) < index);
 const next = others.find((c) => caseStudies.indexOf(c) > index) ?? others[0];
 
 const url = `https://littlebigthings.co/work/${study.slug}`;
@@ -114,24 +116,33 @@ const isTbc = (v: string) => v.startsWith("[");
     </article>
 
     <nav class="press-block case-next" aria-label="More case studies">
-      <div class="container press-split">
+      <div class="container case-next-row">
+        {prev && (
+          <a class="case-next-link case-next-link--prev" href={`/work/${prev.slug}`}>
+            <span class="case-next-label">Last case study</span>
+            <span class="case-next-name"><span class="arrow" aria-hidden="true">&larr;</span> {clientName(prev)}</span>
+          </a>
+        )}
         {next ? (
-          <a class="case-next-link" href={`/work/${next.slug}`}>
+          <a class="case-next-link case-next-link--next" href={`/work/${next.slug}`}>
             <span class="case-next-label">Next case study</span>
             <span class="case-next-name">{clientName(next)} <span class="arrow" aria-hidden="true">&rarr;</span></span>
           </a>
         ) : (
-          <a class="case-next-link" href="/#work">
+          <a class="case-next-link case-next-link--next" href="/#work">
             <span class="case-next-label">Selected work</span>
             <span class="case-next-name">Back to all work <span class="arrow" aria-hidden="true">&rarr;</span></span>
           </a>
         )}
-        <div class="case-cta">
-          <p>Working on something like this?</p>
-          <a class="btn btn-primary btn-lg" href="/#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
       </div>
     </nav>
+
+    <section class="press-block case-cta" aria-label="Book a call">
+      <div class="container case-cta-inner">
+        <p>Working on something like this?</p>
+        <a class="btn btn-primary btn-lg" href="/#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
   </main>
   <SiteFooter />
 </MarketingLayout>
