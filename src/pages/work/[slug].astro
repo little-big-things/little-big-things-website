@@ -8,7 +8,7 @@
 // boxes mark images we still need. A case study marked `anonymous` drops
 // the client's name and logo (see clientName in the data file).
 import MarketingLayout from "../../layouts/MarketingLayout.astro";
-import Mark from "../../components/Mark.astro";
+import SiteNav from "../../components/SiteNav.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import CaseQuote from "../../components/CaseQuote.astro";
 import { caseStudies, liveCaseStudies, clientName, clientNameInline, clientText, type CaseStudy } from "../../data/case-studies";
@@ -27,12 +27,6 @@ const num = String(index + 1).padStart(2, "0");
 const others = liveCaseStudies.filter((c) => c !== study);
 const next = others.find((c) => caseStudies.indexOf(c) > index) ?? others[0];
 
-const nav = [
-	{ href: "/#work", label: "Work" },
-	{ href: "/#services", label: "Services" },
-	{ href: "/#team", label: "About" },
-	{ href: "/#contact", label: "Contact" },
-];
 const url = `https://littlebigthings.co/work/${study.slug}`;
 const isTbc = (v: string) => v.startsWith("[");
 ---
@@ -45,20 +39,7 @@ const isTbc = (v: string) => v.startsWith("[");
 >
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="nav-mark" href="/" aria-label="Little Big Things — home">
-        <Mark />
-        <span class="wm">Little Big Things</span>
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <ul>
-          {nav.map((l) => <li><a href={l.href} aria-current={l.href === "/#work" ? "true" : undefined}>{l.label}</a></li>)}
-          <li class="nav-cta"><a class="btn btn-primary" href="/#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <SiteNav current="work" />
 
   <main id="main">
 

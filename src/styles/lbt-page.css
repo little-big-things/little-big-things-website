@@ -476,8 +476,8 @@
        Two identical groups side by side; the track slides left by one group
        (50%) and loops, so the seam never shows. Each group repeats the names
        three times so it is wider than a 2560px screen. */
-    .logo-ticker { position: relative; padding-top: 80px; }
-    @media (max-width: 880px) { .logo-ticker { padding-top: 56px; } }
+    .logo-ticker { --ticker-top: 80px; position: relative; padding-top: var(--ticker-top); }
+    @media (max-width: 880px) { .logo-ticker { --ticker-top: 56px; } }
     /* The strip runs the full width of the page and sits flush on the
        section below. */
     .ticker {
@@ -500,13 +500,28 @@
     }
     @keyframes ticker { to { transform: translateX(-50%); } }
     .logo-ticker:hover .ticker-track,
-    .logo-ticker:focus-within .ticker-track { animation-play-state: paused; }
+    .logo-ticker.is-paused .ticker-track { animation-play-state: paused; }
+    /* Pause/play: a small round button at the strip's right end, over the
+       fade, so keyboard and touch visitors can stop the logos too. */
+    .ticker-toggle {
+      /* Spans the strip (below .logo-ticker's top padding) and centres in it. */
+      position: absolute; z-index: 1; right: 16px; top: var(--ticker-top); bottom: 0; margin-block: auto;
+      display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+      border: 1px solid color-mix(in srgb, var(--page-fg) 16%, transparent); border-radius: 50%;
+      background: var(--page-bg); color: var(--page-muted); cursor: pointer;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .ticker-toggle:hover { color: var(--page-accent); border-color: currentColor; }
+    .ticker-toggle svg { width: 14px; height: 14px; }
+    .ticker-icon-play, .is-paused .ticker-icon-pause { display: none; }
+    .is-paused .ticker-icon-play { display: block; }
     /* Reduced motion: no scrolling; the four names sit in a still row. */
     @media (prefers-reduced-motion: reduce) {
       .ticker-track { animation: none; width: auto; }
       .ticker-group + .ticker-group, .ticker-group li.is-repeat { display: none; }
       .ticker-group { flex-wrap: wrap; row-gap: 8px; }
       .ticker { mask-image: none; }
+      .ticker-toggle { display: none; }
     }
 
     /* ---------- Section scaffolding (from the handoff) ---------- */

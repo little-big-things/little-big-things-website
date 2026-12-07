@@ -26,7 +26,7 @@ Use Node.js 22.23.4+ (required by Astro 7) and pnpm 11.
 | `src/pages/404.astro` | Not-found page |
 | `src/data/case-studies.ts` | Case study copy, facts and figures, image placeholders, and each one's open review questions (`checks`) |
 | `src/data/case-logos.ts` | Client logos for the case studies, shared by the homepage cards and the case pages |
-| `src/components/` | `Mark` (the logo), `SiteFooter` (shared footer), `CaseQuote` (case study testimonial) |
+| `src/components/` | `Mark` (the logo), `SiteNav` (shared header and phone menu), `SiteFooter` (shared footer), `CaseQuote` (case study testimonial) |
 | `src/layouts/MarketingLayout.astro` | `<head>`: title, description, Open Graph and X tags, fonts, icons |
 | `src/styles/lbt-colors.css` | Brand tokens (Mountain, Paper, Ink), Söhne `@font-face`, type scale |
 | `src/styles/lbt-page.css` | Page styles (paper theme only) |

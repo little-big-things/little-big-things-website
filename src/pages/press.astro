@@ -4,17 +4,10 @@
 // and Christina before launch.
 import { Picture } from "astro:assets";
 import MarketingLayout from "../layouts/MarketingLayout.astro";
-import Mark from "../components/Mark.astro";
+import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import timPhoto from "../assets/team/tim-frazer.jpg";
 import christinaPhoto from "../assets/team/christina-frazer.jpg";
-
-const nav = [
-	{ href: "/#work", label: "Work" },
-	{ href: "/#services", label: "Services" },
-	{ href: "/#team", label: "About" },
-	{ href: "/#contact", label: "Contact" },
-];
 
 const headshot = {
 	formats: ["avif", "webp"] as ("avif" | "webp")[],
@@ -50,20 +43,7 @@ const colours = [
 >
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="nav-mark" href="/" aria-label="Little Big Things — home">
-        <Mark />
-        <span class="wm">Little Big Things</span>
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <ul>
-          {nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-          <li class="nav-cta"><a class="btn btn-primary" href="/#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <SiteNav />
 
   <main id="main">
 
