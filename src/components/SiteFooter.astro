@@ -1,0 +1,37 @@
+---
+// Site footer, shared by every page. Links are root-relative (/#work) so they
+// work from the press page as well as the homepage.
+import Logo from "./Logo.astro";
+
+const links = [
+	{ href: "/#work", label: "Work" },
+	{ href: "/#services", label: "Services" },
+	{ href: "/#team", label: "About" },
+	{ href: "/#contact", label: "Contact" },
+	{ href: "/press", label: "Press" },
+];
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container foot-grid">
+    <div class="left nav-mark" role="img" aria-label="Little Big Things">
+      <Logo />
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="https://littlebighumans.co" target="_blank" rel="noopener">Little Big Humans<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </nav>
+    <div class="right">Est. 2017 · PHL · YVR · LDN · NYC · DEN<br />&copy; <span data-year>{year}</span> Little Big Things</div>
+  </div>
+</footer>
+
+<script>
+  // Copyright year: the visitor's current year, so it never goes stale on a
+  // static build. The build year in the HTML is the fallback.
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>

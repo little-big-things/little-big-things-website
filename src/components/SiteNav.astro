@@ -1,0 +1,99 @@
+---
+// Site header: the mark, the section links and Book a call. On phones
+// (≤720px) the links move into a side menu that grows out of a round button
+// (after olivierlarose.com's "Awwwards side menu").
+import Logo from "./Logo.astro";
+
+interface Props {
+	/** "" on the homepage (links jump within the page), "/" elsewhere. */
+	base?: "" | "/";
+	/** The section this page belongs to, marked as current. */
+	current?: "work" | "services" | "team" | "contact";
+}
+const { base = "/", current } = Astro.props;
+
+const nav = [
+	{ id: "work", label: "Work" },
+	{ id: "services", label: "Services" },
+	{ id: "team", label: "About" },
+	{ id: "contact", label: "Contact" },
+].map((l) => ({ ...l, href: `${base}#${l.id}` }));
+const contact = `${base}#contact`;
+const aria = (id: string) => (id === current ? "true" : undefined);
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="nav-mark" href="/" aria-label="Little Big Things — home">
+      <Logo />
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <ul>
+        {nav.map((l) => <li><a href={l.href} aria-current={aria(l.id)}>{l.label}</a></li>)}
+        <li class="nav-cta"><a class="btn btn-primary" href={contact}>Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="menu" data-menu>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu">
+        <span class="menu-button-slider" aria-hidden="true">
+          <!-- Icons: Lucide "menu" and "x" (ISC licence, lucide.dev) -->
+          <span class="menu-button-face"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 18h16"/><path d="M4 6h16"/></svg></span>
+          <span class="menu-button-face menu-button-face--close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+        </span>
+      </button>
+      <nav class="menu-panel" id="menu-panel" aria-label="Main">
+        <ul class="menu-links">
+          {nav.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={aria(l.id)}>{l.label}</a></li>)}
+        </ul>
+        <ul class="menu-footer">
+          <li style="--i:0"><a href={contact}>Book a call &rarr;</a></li>
+          <li style="--i:1"><a href="mailto:tim@littlebigthings.co">tim@littlebigthings.co</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Side menu (phones). Opens from the button; closes on Escape, on a link,
+  // on a click outside, or when focus leaves the menu.
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const menuButton = menu?.querySelector<HTMLButtonElement>(".menu-button");
+  const setMenu = (open: boolean, returnFocus = false) => {
+    if (!menu || !menuButton) return;
+    // Reopening soon after a close: the links' tilt only resets 1.1s after
+    // closing, so snap it back first (no transition, one style flush) and
+    // they still tip up into place.
+    if (open && !menu.classList.contains("is-open")) {
+      menu.classList.add("is-snapping");
+      void menu.offsetWidth;
+      menu.classList.remove("is-snapping");
+    }
+    menu.classList.toggle("is-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    if (!open && returnFocus) menuButton.focus();
+  };
+  menuButton?.addEventListener("click", (e) => {
+    const opening = !menu!.classList.contains("is-open");
+    // Opened from the keyboard (Enter or Space report detail 0): the links
+    // are what a keyboard user tabs to next, so they appear at once instead
+    // of tipping in over 1.2s while already focusable.
+    if (opening) menu!.classList.toggle("is-instant", e.detail === 0);
+    setMenu(opening);
+  });
+  menu?.querySelectorAll(".menu-panel a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu?.classList.contains("is-open")) setMenu(false, true);
+  });
+  document.addEventListener("click", (e) => {
+    if (menu?.classList.contains("is-open") && !menu.contains(e.target as Node)) setMenu(false);
+  });
+  menu?.addEventListener("focusout", (e) => {
+    // No destination and no document focus means the window itself lost
+    // focus (another app, a notification), not that focus left the menu.
+    if (e.relatedTarget === null && !document.hasFocus()) return;
+    if (!menu.contains(e.relatedTarget as Node | null)) setMenu(false);
+  });
+</script>

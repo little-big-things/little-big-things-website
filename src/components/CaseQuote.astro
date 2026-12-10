@@ -1,0 +1,25 @@
+---
+// Client testimonial on a case study: a Mountain block with the quote in
+// Lora on Paper, echoing the homepage's "Not ready to talk?" band. Wider
+// than the reading column so it breaks the page's rhythm.
+
+interface Props {
+	quote: string;
+	name: string;
+	role: string;
+	/** The client as the case study names it (anonymised or not). */
+	client: string;
+}
+const { quote, name, role, client } = Astro.props;
+---
+
+<figure class="cq">
+  <blockquote><p>{quote}</p></blockquote>
+  <figcaption>
+    <span class="cq-avatar" aria-hidden="true"></span>
+    <span class="cq-who">
+      <b>{name}</b>
+      <span>{role}, {client}</span>
+    </span>
+  </figcaption>
+</figure>
