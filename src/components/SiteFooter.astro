@@ -1,7 +1,7 @@
 ---
 // Site footer, shared by every page. Links are root-relative (/#work) so they
 // work from the press page as well as the homepage.
-import Mark from "./Mark.astro";
+import Logo from "./Logo.astro";
 
 const links = [
 	{ href: "/#work", label: "Work" },
@@ -15,9 +15,8 @@ const year = new Date().getFullYear();
 
 <footer>
   <div class="container foot-grid">
-    <div class="left nav-mark">
-      <Mark />
-      <span class="wm">Little Big Things</span>
+    <div class="left nav-mark" role="img" aria-label="Little Big Things">
+      <Logo />
     </div>
     <nav class="foot-links" aria-label="Footer">
       <ul>

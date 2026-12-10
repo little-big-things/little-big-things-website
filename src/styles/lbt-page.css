@@ -101,12 +101,9 @@
       display: flex; align-items: center; justify-content: space-between;
       padding-block: 18px; /* padding-block keeps .container's side gutters */
     }
-    /* The wordmark's baseline sits on the bottom of the mark. Baseline
-       alignment puts the text baseline on the SVG's bottom edge, but the drawn
-       mark stops 10/140 short of it (2px at 32px wide), so the mark moves down 2px. */
-    .nav-mark { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-ui); font-weight: 500; }
-    .nav-mark svg { width: 32px; height: auto; position: relative; top: 2px; }
-    .nav-mark .wm { font-size: 0.875rem; letter-spacing: -.005em; line-height: 1; }
+    /* The horizontal logo (mountain and wordmark in one SVG), one colour. */
+    .nav-mark { display: flex; color: var(--mark-color); }
+    .nav-mark svg { display: block; width: 160px; height: auto; }
     /* Links (they go to places on the page) styled as buttons: padding gives a
        36px-tall hit area, and the 8px gap + 2×12px padding keeps the text 32px
        apart as before. The negative margin keeps "Contact" on the container edge. */
@@ -956,18 +953,11 @@
     @media (max-width: 720px) { .foot-grid { flex-direction: column; align-items: flex-start; gap: 20px; } }
     .foot-grid .right { text-align: right; letter-spacing: .02em; }
     @media (max-width: 720px) { .foot-grid .right { text-align: left; } }
-    /* The footer lockup reuses .nav-mark/.wm so it matches the header exactly;
-       only its colour needs resetting from the footer's muted grey. */
-    .foot-grid .left { color: var(--page-fg); }
+    /* The footer logo reuses .nav-mark so it matches the header exactly. */
     .foot-links ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
     .foot-links a { display: inline-block; padding: 4px 0; }
     @media (hover: hover) { .foot-links a:hover { color: var(--page-accent); } }
     .foot-grid .right { line-height: 1.6; }
-
-    /* ---------- Brand mark helper ---------- */
-    .lbt-mark path { fill: var(--mark-color); }
-    .lbt-mark rect { fill: var(--mark-color); }
-    .lbt-mark .notch { fill: var(--page-bg); }
 
     /* Selection */
     ::selection { background: var(--page-accent); color: var(--page-accent-fg); }
@@ -1107,7 +1097,7 @@
     .case-result p { margin: 0; }
     .case-result-value { font-family: var(--font-display); font-weight: 700; font-size: clamp(3.5rem, 11vw, 9rem); line-height: .9; letter-spacing: -.03em; color: var(--page-accent-fg); }
     .case-result-label { flex: 1 1 16rem; max-inline-size: 22em; font-family: var(--font-ui); font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.45; color: rgb(255 250 248 / .8); }
-    .case-result.is-tbc .case-result-value { color: rgb(255 250 248 / .55); } /* 3.5:1 on Mountain */
+    .case-result.is-tbc .case-result-value { color: rgb(255 250 248 / .55); } /* 4.4:1 on Mountain */
     .case-result.is-tbc .case-result-label { color: rgb(255 250 248 / .8); }
 
     .case-stat { max-inline-size: 38rem; margin: 48px auto 0; padding: 24px 0; border-top: 4px solid var(--page-accent); border-bottom: 1px solid var(--page-rule); }

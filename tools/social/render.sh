@@ -45,7 +45,7 @@ for row in "${assets[@]}"; do
 done
 
 # The link share card is the site's existing og:image.
-cp "$root/public/og-image-2.png" "$out/lbt-share-card.png"
+cp "$root/public/og-image-3.png" "$out/lbt-share-card.png"
 
 rm -f "$root/public/press/lbt-social-media.zip"
 (cd "$out" && zip -q -X "$root/public/press/lbt-social-media.zip" lbt-*.png)

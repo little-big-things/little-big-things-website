@@ -26,10 +26,11 @@ Use Node.js 22.23.4+ (required by Astro 7) and pnpm 11.
 | `src/pages/404.astro` | Not-found page |
 | `src/data/case-studies.ts` | Case study copy, facts and figures, image placeholders, and each one's open review questions (`checks`) |
 | `src/data/case-logos.ts` | Client logos for the case studies, shared by the homepage cards and the case pages |
-| `src/components/` | `Mark` (the logo), `SiteNav` (shared header and phone menu), `SiteFooter` (shared footer), `CaseQuote` (case study testimonial) |
+| `src/components/` | `Logo` (horizontal, stacked or mark-only), `SiteNav` (shared header and phone menu), `SiteFooter` (shared footer), `CaseQuote` (case study testimonial) |
 | `src/layouts/MarketingLayout.astro` | `<head>`: title, description, Open Graph and X tags, fonts, icons |
 | `src/styles/lbt-colors.css` | Brand tokens (Mountain, Paper, Ink), Söhne `@font-face`, type scale |
 | `src/styles/lbt-page.css` | Page styles (paper theme only) |
+| `src/assets/brand/` | The logo SVGs (mark, horizontal and stacked), exported from the Figma brand file. Regenerate the favicons, the press SVGs, the share image (`og/`) and the social kit (`tools/social/`) when they change |
 | `src/assets/` | Photos. Astro converts them to AVIF and WebP at build time; use `<Picture>` |
 | `public/` | Fonts, icons, `og-image.png`, `_headers` (security headers and CSP), `robots.txt`, `sitemap.xml` |
 | `design-handoff/` | Read-only design reference. It still holds components and themes the live site doesn't use yet; port from it rather than editing it |
@@ -42,8 +43,8 @@ Use Node.js 22.23.4+ (required by Astro 7) and pnpm 11.
 
 ## Brand rules
 
-- Three colors only: Mountain `#190ADB`, Paper `#FFFAF8`, Ink `#1C1C1E`. Tint Ink with alpha for neutrals; don't add hues.
-  One derived shade, pending Tim and Christina's OK: `--mountain-deep` (Mountain mixed 50/50 with Ink, ≈ `#1B137D`), used only for the block under a lifted button or work card.
+- Three colors only: Mountain `#13269F`, Paper `#FFFAF8`, Ink `#1C1C1E`. Tint Ink with alpha for neutrals; don't add hues.
+  One derived shade, pending Tim and Christina's OK: `--mountain-deep` (Mountain mixed 50/50 with Ink, ≈ `#18215E`), used only for the block under a lifted button or work card.
 - Söhne for headings and UI; Lora for body text, both self-hosted in `public/fonts/`. No UI text in the serif.
 - One exception, pending Tim and Christina's OK: the accent words "compound." (hero) and "ship." (contact heading) are set in Overused Grotesk (OFL, variable, subset to just their letters, `c d h i m n o p s u .`) so their weight can animate on hover. Söhne isn't variable. If either word changes, re-subset `public/fonts/overused-grotesk-accent-var.woff2` from the official variable font (`pyftsubset OverusedGrotesk-VF.ttf --text="compound.ship" --flavor=woff2 --layout-features='*' --no-hinting`) and, for "compound.", re-measure the `.ln2` indent (see the comment in `lbt-page.css`).
 - Keep website photos under 200 KB.

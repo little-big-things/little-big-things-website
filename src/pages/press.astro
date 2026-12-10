@@ -30,7 +30,7 @@ const logos = [
 
 
 const colours = [
-	{ name: "Mountain", hex: "#190ADB", rgb: "25 10 219", cls: "is-mountain" },
+	{ name: "Mountain", hex: "#13269F", rgb: "19 38 159", cls: "is-mountain" },
 	{ name: "Paper", hex: "#FFFAF8", rgb: "255 250 248", cls: "is-paper" },
 	{ name: "Ink", hex: "#1C1C1E", rgb: "28 28 30", cls: "is-ink" },
 ];
@@ -114,12 +114,12 @@ const colours = [
     <div class="container press-split">
       <div>
         <h2 class="press-h2" id="logos-heading">Logo</h2>
-        <p class="press-note">Please don&rsquo;t stretch, recolour, or add effects to the mark. Leave clear space around it at least the height of the base bar.</p>
+        <p class="press-note">Please don&rsquo;t stretch, recolour, or add effects to the mark. Leave clear space around it at least a quarter of its height.</p>
       </div>
       <ul class="press-logos">
         {logos.map((l) => (
           <li>
-            <div class={`press-logo-tile ${l.tile}`}><img src={`/press/${l.file}`} alt="" width="160" height="50" /></div>
+            <div class={`press-logo-tile ${l.tile}`}><img src={`/press/${l.file}`} alt="" width="160" height="103" /></div>
             <div class="press-logo-label">{l.label}<span class="press-meta">{l.note}</span></div>
             <div class="press-download"><a class="btn btn-ghost" href={`/press/${l.file}`} download>Download SVG<span class="visually-hidden"> of the {l.label} mark</span> <span class="arrow arrow-down" aria-hidden="true">&darr;</span></a></div>
           </li>
@@ -136,7 +136,7 @@ const colours = [
       <h2 class="press-h2" id="social-heading">Social media</h2>
       <div>
         <p class="press-note press-note--lead">Profile pictures and cover images for X, LinkedIn, Facebook, and YouTube, plus the link share card. Each is sized for its platform.</p>
-        <div class="press-download"><a class="btn btn-ghost" href="/press/lbt-social-media.zip" download>Download social media kit <span class="arrow arrow-down" aria-hidden="true">&darr;</span></a><span class="press-meta">ZIP · 7 PNGs · 175 KB</span></div>
+        <div class="press-download"><a class="btn btn-ghost" href="/press/lbt-social-media.zip" download>Download social media kit <span class="arrow arrow-down" aria-hidden="true">&darr;</span></a><span class="press-meta">ZIP · 7 PNGs · 159 KB</span></div>
       </div>
     </div>
   </section>
