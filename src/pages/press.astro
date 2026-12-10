@@ -32,7 +32,7 @@ const logos = [
 const colours = [
 	{ name: "Mountain", hex: "#13269F", rgb: "19 38 159", cls: "is-mountain" },
 	{ name: "Paper", hex: "#FFFAF8", rgb: "255 250 248", cls: "is-paper" },
-	{ name: "Ink", hex: "#1C1C1E", rgb: "28 28 30", cls: "is-ink" },
+	{ name: "Ink", hex: "#0E0E10", rgb: "14 14 16", cls: "is-ink" },
 ];
 ---
 
@@ -74,11 +74,11 @@ const colours = [
       <h2 class="press-h2" id="about-heading">About Little Big Things</h2>
       <div class="press-copies">
         <div class="press-copy">
-          <div class="press-copy-head"><h3>Short</h3><button class="press-copy-btn" type="button" data-copy="copy-short">Copy</button></div>
+          <div class="press-copy-head"><h3>Short</h3><button class="press-copy-btn" type="button" data-copy="copy-short"><span class="press-copy-idle">Copy</span><span class="press-copy-done" aria-hidden="true"></span></button></div>
           <p id="copy-short">{shortCopy}</p>
         </div>
         <div class="press-copy">
-          <div class="press-copy-head"><h3>Long</h3><button class="press-copy-btn" type="button" data-copy="copy-long">Copy</button></div>
+          <div class="press-copy-head"><h3>Long</h3><button class="press-copy-btn" type="button" data-copy="copy-long"><span class="press-copy-idle">Copy</span><span class="press-copy-done" aria-hidden="true"></span></button></div>
           <p id="copy-long">{longCopy}</p>
         </div>
       </div>
@@ -149,7 +149,9 @@ const colours = [
         <ul class="press-swatches">
           {colours.map((c) => (
             <li>
-              <div class={`press-swatch ${c.cls}`} aria-hidden="true"></div>
+              <button class={`press-swatch ${c.cls}`} type="button" data-copy-text={c.hex} aria-label={`Copy ${c.name}’s hex value, ${c.hex}`}>
+                <span class="press-swatch-tag"><span class="press-copy-idle">Copy hex</span><span class="press-copy-done" aria-hidden="true"></span></span>
+              </button>
               <div class="press-logo-label">{c.name}<span class="press-meta">{c.hex} · RGB {c.rgb}</span></div>
             </li>
           ))}
@@ -167,21 +169,40 @@ const colours = [
   <SiteFooter />
 
   <script>
-    // Copy buttons for the descriptions. Without clipboard access the text is
-    // still there to select by hand.
-    // Lucide "check" (ISC licence, lucide.dev), shown with "Copied".
-    const check = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
-      const target = document.getElementById(btn.dataset.copy ?? "");
-      if (!target || !navigator.clipboard) { btn.hidden = true; return; }
+    // Copy buttons: the descriptions (data-copy names the element to copy)
+    // and the colour swatches (data-copy-text is the hex value). Without
+    // clipboard access the text is still there to select by hand, and the
+    // buttons hide (the swatches stay, as plain colour). On copy, "Copy" rolls up and out while
+    // "Copied" and a self-drawing check roll in (CSS transitions on
+    // .is-done, so a second click mid-animation picks up where it is).
+    // Lucide "check" (ISC licence, lucide.dev); pathLength lets CSS draw it.
+    const check = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg>';
+    document.querySelectorAll<HTMLButtonElement>("[data-copy], [data-copy-text]").forEach((btn) => {
+      const text = () => btn.dataset.copyText ?? document.getElementById(btn.dataset.copy ?? "")?.textContent?.trim() ?? "";
+      const idle = btn.querySelector<HTMLElement>(".press-copy-idle");
+      const done = btn.querySelector<HTMLElement>(".press-copy-done");
+      const name = btn.getAttribute("aria-label");
+      if (!text() || !idle || !done || !navigator.clipboard) {
+        if (btn.dataset.copyText) { btn.disabled = true; idle?.parentElement?.remove(); } else btn.hidden = true;
+        return;
+      }
+      done.innerHTML = `${check}Copied`; // filled now so the button's width never changes
+      let reset: number | undefined;
       btn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(target.textContent?.trim() ?? "");
-          btn.innerHTML = `${check}Copied`;
+          await navigator.clipboard.writeText(text());
+          done.innerHTML = `${check}Copied`;
         } catch {
-          btn.textContent = "Select and copy";
+          done.textContent = "Select and copy";
         }
-        setTimeout(() => { btn.textContent = "Copy"; }, 2000);
+        // Screen readers hear the result: the button's name becomes it.
+        btn.setAttribute("aria-label", done.textContent ?? "");
+        btn.classList.add("is-done");
+        clearTimeout(reset);
+        reset = window.setTimeout(() => {
+          btn.classList.remove("is-done");
+          if (name) btn.setAttribute("aria-label", name); else btn.removeAttribute("aria-label");
+        }, 2000);
       });
     });
   </script>

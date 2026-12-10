@@ -67,23 +67,23 @@
      ========================================================================= */
   --color-mountain:   #13269F;   /* primary — rich blue, named for the icon's peaks */
   --color-paper:      #FFFAF8;   /* warm off-white background */
-  --color-ink:        #1C1C1E;   /* near-black for type and dark surfaces */
+  --color-ink:        #0E0E10;   /* near-black for type and dark surfaces */
 
   /* RGB triplets for alpha use: rgb(var(--color-ink-rgb) / .12) */
   --color-mountain-rgb: 19 38 159;
   --color-paper-rgb:    255 250 248;
-  --color-ink-rgb:      28 28 30;
+  --color-ink-rgb:      14 14 16;
 
   /* Derived neutrals — DO NOT introduce new hues; only tint Ink with alpha. */
-  --ink-12:  rgb(28 28 30 / .12);   /* hairline rules, subtle borders */
-  --ink-20:  rgb(28 28 30 / .20);   /* divider, input border */
-  --ink-40:  rgb(28 28 30 / .40);   /* tertiary text */
-  --ink-60:  rgb(28 28 30 / .60);   /* secondary text */
-  --ink-80:  rgb(28 28 30 / .80);   /* primary body on paper */
+  --ink-12:  rgb(14 14 16 / .12);   /* hairline rules, subtle borders */
+  --ink-20:  rgb(14 14 16 / .20);   /* divider, input border */
+  --ink-40:  rgb(14 14 16 / .40);   /* tertiary text */
+  --ink-60:  rgb(14 14 16 / .60);   /* secondary text */
+  --ink-80:  rgb(14 14 16 / .80);   /* primary body on paper */
   --paper-60: rgb(255 250 248 / .60);
   --paper-80: rgb(255 250 248 / .80);
 
-  /* Derived Mountain shade — 50% Mountain, 50% Ink (≈ #18215E). Not a new
+  /* Derived Mountain shade — 50% Mountain, 50% Ink (≈ #101A58). Not a new
      hue: two brand colors mixed. Used for the block left under a lifted
      primary button. Pending Tim & Christina's OK. */
   --mountain-deep: color-mix(in srgb, var(--color-mountain) 50%, var(--color-ink));
@@ -159,9 +159,9 @@
   /* =========================================================================
      SHADOW / ELEVATION — restrained. Cards mostly rely on Paper→white contrast.
      ========================================================================= */
-  --shadow-1: 0 1px 2px rgb(28 28 30 / .04), 0 1px 1px rgb(28 28 30 / .03);
-  --shadow-2: 0 4px 12px rgb(28 28 30 / .06), 0 1px 2px rgb(28 28 30 / .04);
-  --shadow-3: 0 12px 32px rgb(28 28 30 / .10), 0 2px 6px rgb(28 28 30 / .06);
+  --shadow-1: 0 1px 2px rgb(14 14 16 / .04), 0 1px 1px rgb(14 14 16 / .03);
+  --shadow-2: 0 4px 12px rgb(14 14 16 / .06), 0 1px 2px rgb(14 14 16 / .04);
+  --shadow-3: 0 12px 32px rgb(14 14 16 / .10), 0 2px 6px rgb(14 14 16 / .06);
   --shadow-focus: 0 0 0 3px rgb(19 38 159 / .25);
 
   /* =========================================================================

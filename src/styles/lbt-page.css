@@ -9,6 +9,10 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
+    /* In-page links (#work, #contact…) land below the sticky header, and
+       glide there unless the visitor has asked for less motion. */
+    html { scroll-padding-top: 84px; } /* header: 81px desktop, 83px phone */
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     body {
       background: var(--bg);
       color: var(--fg);
@@ -31,9 +35,9 @@
       /* Was Ink 60 (4.42:1 on Paper, fails AA). Ink 80 is 9.2:1. */
       --page-muted: var(--ink-80);
       /* Placeholders. Was Ink 40 (2.45:1); Ink 62 is the lightest tint that passes 4.5:1. */
-      --page-subtle: rgb(28 28 30 / .62);
+      --page-subtle: rgb(14 14 16 / .62);
       /* Form field underline: the only edge of each field, so it needs 3:1 (Ink 50 is 3.3:1). */
-      --page-field-rule: rgb(28 28 30 / .5);
+      --page-field-rule: rgb(14 14 16 / .5);
       --page-rule: var(--ink-12);
       --page-rule-strong: var(--ink-20);
       --page-accent: var(--color-mountain);
@@ -992,9 +996,28 @@
       font: 500 var(--fs-caption) var(--font-ui); color: var(--page-accent);
       background: none; border: 1px solid var(--page-rule-strong); border-radius: var(--radius-sm);
       padding: 6px 12px; min-height: 32px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+      /* Both labels share one grid cell, so the button keeps the wider one's
+         width and nothing shifts when they swap; the clip hides the roll. */
+      display: inline-grid; place-items: center; overflow: hidden;
     }
-    .press-copy-btn svg { width: 14px; height: 14px; flex: none; }
+    .press-copy-idle, .press-copy-done {
+      grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform var(--dur-base) var(--ease-out-strong), opacity var(--dur-base) var(--ease-out-strong);
+    }
+    .press-copy-done { transform: translateY(100%); opacity: 0; }
+    .is-done .press-copy-idle { transform: translateY(-100%); opacity: 0; }
+    .is-done .press-copy-done { transform: none; opacity: 1; }
+    :is(.press-copy-btn, .press-swatch-tag) svg { width: 14px; height: 14px; flex: none; }
+    /* The check draws itself just after "Copied" lands. */
+    .press-copy-done path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .is-done .press-copy-done path {
+      stroke-dashoffset: 0; transition: stroke-dashoffset var(--dur-lift-out) var(--ease-out-strong) 80ms;
+    }
+    /* Reduced motion: a plain crossfade, the check already drawn. */
+    @media (prefers-reduced-motion: reduce) {
+      .press-copy-done, .is-done .press-copy-idle { transform: none; }
+      .press-copy-done path { stroke-dashoffset: 0; }
+    }
     @media (hover: hover) { .press-copy-btn:hover { border-color: var(--page-accent); } }
 
     .press-founders { grid-template-columns: 1fr; }
@@ -1008,7 +1031,24 @@
     .press-logo-tile { aspect-ratio: 4 / 3; display: grid; place-items: center; border: 1px solid var(--page-rule); margin-bottom: 12px; }
     .press-logo-tile img { width: 60%; height: auto; }
     .press-logo-label { font-family: var(--font-ui); font-weight: 500; }
-    .press-swatch { aspect-ratio: 4 / 3; border: 1px solid var(--page-rule); margin-bottom: 12px; }
+    /* Swatches are buttons that copy their hex value (see the press page
+       script). The tag sits bottom left; with a mouse it appears on hover or
+       focus, on touch screens it always shows. */
+    .press-swatch {
+      display: grid; align-items: end; justify-items: start; width: 100%; padding: 14px;
+      aspect-ratio: 4 / 3; border: 1px solid var(--page-rule); margin-bottom: 12px; cursor: pointer;
+      color: var(--color-paper);
+    }
+    .press-swatch:disabled { cursor: default; }
+    .press-swatch.is-paper { color: var(--color-mountain); }
+    .press-swatch-tag {
+      display: inline-grid; overflow: hidden;
+      font: 500 var(--fs-caption) var(--font-ui);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .press-swatch-tag { opacity: 0; transition: opacity var(--dur-quick) var(--ease-out); }
+      .press-swatch:is(:hover, :focus-visible, .is-done) .press-swatch-tag { opacity: 1; }
+    }
     :is(.press-logo-tile, .press-swatch).is-mountain { background: var(--color-mountain); }
     :is(.press-logo-tile, .press-swatch).is-paper { background: var(--color-paper); }
     :is(.press-logo-tile, .press-swatch).is-ink { background: var(--color-ink); }
