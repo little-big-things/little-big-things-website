@@ -14,11 +14,13 @@ import timPhoto from "../assets/team/tim-frazer.jpg";
 import christinaPhoto from "../assets/team/christina-frazer.jpg";
 import helenPhoto from "../assets/team/helen-v-holmes.jpg";
 import chelseaPhoto from "../assets/team/chelsea-charles.jpg";
-import { caseStudies, liveCaseStudies } from "../data/case-studies";
+import { caseStudies } from "../data/case-studies";
 
 // "See our work" in the hero opens the first case study for now. Drafts
 // aren't built in production, so there it falls back to the work section.
-const firstCase = liveCaseStudies.includes(caseStudies[0]) ? `/work/${caseStudies[0].slug}` : "#work";
+// Links to a case study only once it is signed off (draft: false). Draft pages
+// still build in dev and branch previews, reachable by URL for review.
+const firstCase = caseStudies[0].draft ? "#work" : `/work/${caseStudies[0].slug}`;
 import { caseLogos } from "../data/case-logos";
 
 
@@ -40,8 +42,8 @@ const headshot = {
 const crew: { name: string; role: string; photo?: ImageMetadata; pos?: string }[] = [
 	{ name: "Helen V. Holmes", role: "AI enablement & Interfaces", photo: helenPhoto, pos: "28% 45%" },
 	{ name: "Chelsea Charles", role: "Executive Assistant", photo: chelseaPhoto },
-	{ name: "Hentry Deane", role: "[Role]" },
-	{ name: "polycap", role: "[Role]" }, // Slack handle; swap in their name
+	{ name: "Henry Deane", role: "[Role]" },
+	{ name: "Bobby Polycap", role: "[Role]" },
 	{ name: "Skye", role: "Office dog · Head of Morale" },
 ];
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
@@ -231,13 +233,13 @@ const trusted: TrustedClient[] = [
         </header>
 
         <!-- Case studies: copy and publish status live in src/data/case-studies.ts.
-             A card links to its page when that page is in this build (always in
-             dev, only once signed off in production); otherwise it's an <a> with
-             no href, marked "Coming soon". The logo is the heading; only the MY
+             A card links to its page only once it's signed off (draft: false), in
+             every build; a draft's card is an <a> with no href, marked "Coming
+             soon", even in dev and branch previews where its page still builds. The logo is the heading; only the MY
              mark needs its name spelled out. -->
         <ul class="case-grid">
           {caseStudies.map((study, i) => {
-            const live = liveCaseStudies.includes(study);
+            const live = !study.draft;
             const { Logo, height = 0, showName = false } = caseLogos[study.slug] ?? {};
             return (
               <li>

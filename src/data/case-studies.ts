@@ -6,7 +6,7 @@
 // build in `pnpm dev` and on Cloudflare's branch previews (public URLs, so
 // anyone with the link can see them; the pages are noindexed). Production
 // builds from `main`, and `pnpm deploy`, skip their pages and keep their
-// homepage card on "Coming soon", so a deploy can't publish one by accident.
+// homepage card on "Coming soon" in every build, so a deploy can't publish one by accident.
 // `checks` lists what's still open before sign-off. It's for reviewers
 // reading this file and never renders anywhere.
 //
