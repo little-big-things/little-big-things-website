@@ -13,11 +13,26 @@ interface Props {
 	preloadAccent?: boolean;
 }
 
+// Share images need an absolute URL. Production serves them from
+// littlebigthings.co, but a branch preview's new image isn't there until the
+// branch reaches main, so a preview link would unfurl with a broken image.
+// Cloudflare Workers Builds sets WORKERS_CI_BRANCH; a branch other than main
+// is served at <branch>-little-big-things-website.tim-frazer.workers.dev
+// (lowercased, other characters as "-"), so point its images there instead.
+// A name too long for one DNS label falls back to production.
+const ciBranch = process.env.WORKERS_CI_BRANCH;
+const previewLabel = ciBranch && ciBranch !== "main"
+	? `${ciBranch.toLowerCase().replace(/[^a-z0-9]/g, "-")}-little-big-things-website`
+	: undefined;
+const imageOrigin = previewLabel && previewLabel.length <= 63
+	? `https://${previewLabel}.tim-frazer.workers.dev`
+	: "https://littlebigthings.co";
+
 const {
 	title,
 	description,
 	canonical = "https://littlebigthings.co/",
-	image = "https://littlebigthings.co/og-image-4.png",
+	image = `${imageOrigin}/og-image-4.png`,
 	imageAlt = "Little Big Things: “the little things compound.”",
 	noindex = false,
 	preloadAccent = false,
