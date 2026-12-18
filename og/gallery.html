@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+  Every share image in one place, for review. Not part of the site. With
+  `pnpm dev` running, open
+  http://localhost:4321/@fs/<path to repo>/og/gallery.html
+  (or open the file directly in a desktop browser). Image paths are relative
+  to this folder.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share images — Little Big Things</title>
+<style>
+  @font-face { font-family: "Söhne"; src: url("../public/fonts/soehne-kraftig.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Söhne"; src: url("../public/fonts/soehne-halbfett.woff2") format("woff2"); font-weight: 700; }
+  :root { --mountain: #13269F; --paper: #FFFAF8; --ink: #0E0E10; --muted: rgb(14 14 16 / .62); --rule: rgb(14 14 16 / .12); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px 40px 80px; background: var(--paper); color: var(--ink); font: 500 15px/1.4 "Söhne", system-ui, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 40px; font-weight: 700; letter-spacing: -.02em; }
+  h2 { margin: 56px 0 4px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .lede, .note { margin: 0 0 20px; color: var(--muted); max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 32px 24px; }
+  figure { margin: 0; }
+  .frame { border: 1px solid var(--rule); background: #fff; }
+  .frame img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .name { font-weight: 700; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .tag { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: var(--mountain); color: var(--paper); }
+  .tag.old { background: var(--rule); color: var(--muted); }
+
+  /* The current card as feeds show it: full width, and the centre-square
+     thumbnail that Slack, iMessage and others crop to. */
+  .previews { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .previews figure:first-child { flex: 1 1 520px; }
+  .square { width: 240px; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; }
+  .square img { height: 100%; width: auto; margin-left: 50%; transform: translateX(-50%); display: block; }
+  .avatar { width: 240px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--rule); }
+  .avatar img { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+  <h1>Share images</h1>
+  <p class="lede">Everything a shared link or social profile shows.</p>
+
+  <h2>Current link preview</h2>
+  <p class="note">og-image-5.png, on every page. Left: the full 1200×630 card (Facebook, LinkedIn, X). Right: the centre-square thumbnail Slack and iMessage crop it to.</p>
+  <div class="previews">
+    <figure>
+      <div class="frame"><img src="../public/og-image-5.png" alt="Current share card: the stacked logo"></div>
+      <figcaption><span class="name">og-image-5.png</span><span class="meta">1200 × 630</span><span class="tag">In use</span></figcaption>
+    </figure>
+    <figure>
+      <div class="square"><img src="../public/og-image-5.png" alt="The same card cropped to a square"></div>
+      <figcaption><span class="name">Square crop</span><span class="meta">Slack, iMessage</span></figcaption>
+    </figure>
+  </div>
+
+  <h2>Production’s link preview</h2>
+  <p class="note">What littlebigthings.co’s pages point to until this branch reaches main. Keep it served after that, so links shared before keep their picture.</p>
+  <div class="grid">
+    <figure><div class="frame"><img src="../public/og-image-2.png" alt=""></div><figcaption><span class="name">og-image-2.png</span><span class="meta">1200 × 630 · live on littlebigthings.co today</span><span class="tag old">Production</span></figcaption></figure>
+  </div>
+
+  <h2>Social media kit</h2>
+  <p class="note">public/press/social/, zipped on the press page. Rendered by tools/social/render.sh.</p>
+  <div class="grid">
+    <figure><div class="avatar"><img src="../public/press/social/lbt-avatar-mountain.png" alt=""></div><figcaption><span class="name">lbt-avatar-mountain.png</span><span class="meta">800 × 800 · shown in the circle crop</span></figcaption></figure>
+    <figure><div class="avatar"><img src="../public/press/social/lbt-avatar-paper.png" alt=""></div><figcaption><span class="name">lbt-avatar-paper.png</span><span class="meta">800 × 800 · shown in the circle crop</span></figcaption></figure>
+    <figure><div class="frame"><img src="../public/press/social/lbt-share-card.png" alt=""></div><figcaption><span class="name">lbt-share-card.png</span><span class="meta">1200 × 630 · copy of the current link preview</span></figcaption></figure>
+    <figure><div class="frame"><img src="../public/press/social/lbt-x-header.png" alt=""></div><figcaption><span class="name">lbt-x-header.png</span><span class="meta">1500 × 500</span></figcaption></figure>
+    <figure><div class="frame"><img src="../public/press/social/lbt-linkedin-cover.png" alt=""></div><figcaption><span class="name">lbt-linkedin-cover.png</span><span class="meta">1128 × 191</span></figcaption></figure>
+    <figure><div class="frame"><img src="../public/press/social/lbt-facebook-cover.png" alt=""></div><figcaption><span class="name">lbt-facebook-cover.png</span><span class="meta">1640 × 624</span></figcaption></figure>
+    <figure><div class="frame"><img src="../public/press/social/lbt-youtube-banner.png" alt=""></div><figcaption><span class="name">lbt-youtube-banner.png</span><span class="meta">2560 × 1440</span></figcaption></figure>
+  </div>
+</body>
+</html>

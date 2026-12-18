@@ -32,7 +32,7 @@ Use Node.js 22.23.4+ (required by Astro 7) and pnpm 11.
 | `src/styles/lbt-page.css` | Page styles (paper theme only) |
 | `src/assets/brand/` | The logo SVGs (mark, horizontal and stacked), exported from the Figma brand file. Regenerate the favicons, the press SVGs, the share image (`og/`) and the social kit (`tools/social/`) when they change |
 | `src/assets/` | Photos. Astro converts them to AVIF and WebP at build time; use `<Picture>` |
-| `public/` | Fonts, icons, `og-image.png`, `_headers` (security headers and CSP), `robots.txt`, `sitemap.xml` |
+| `public/` | Fonts, icons, the share image (`og-image-5.png`), `_headers` (security headers and CSP), `robots.txt`, `sitemap.xml` |
 | `design-handoff/` | Read-only design reference. It still holds components and themes the live site doesn't use yet; port from it rather than editing it |
 
 ## Case studies

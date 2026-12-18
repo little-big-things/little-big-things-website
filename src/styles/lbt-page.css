@@ -44,8 +44,6 @@
       --page-accent-fg: var(--color-paper);
       --page-card-bg: #FFFFFF;
       --mark-color: var(--color-mountain);
-      --stripe-color: var(--color-ink);
-      --stripe-alpha: .035;
     }
 
     body.lbh-baseline { background: var(--page-bg); color: var(--page-fg); }
@@ -78,19 +76,6 @@
     }
     @media (max-width: 720px) {
       .container { padding: 0 24px; }
-    }
-
-    /* Diagonal stripe motif (matches LBH BG plate at 2-4% opacity) */
-    .stripes {
-      position: absolute; inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(45deg,
-        transparent 0 12%,
-        var(--stripe-color) 12% 14%,
-        transparent 14% 22%,
-        var(--stripe-color) 22% 24%,
-        transparent 24% 100%);
-      opacity: var(--stripe-alpha);
     }
 
     /* ---------- Top nav ---------- */
