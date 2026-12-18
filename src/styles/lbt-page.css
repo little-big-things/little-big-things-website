@@ -777,7 +777,6 @@
        WRITING AND LISTENING — the Mountain band
        ======================================================================== */
     .band { background: var(--page-accent); color: var(--page-accent-fg); overflow: hidden; }
-    .band .stripes { --stripe-color: var(--page-accent-fg); opacity: .06; }
     .band :focus-visible { outline-color: var(--page-accent-fg); }
     .band-grid {
       position: relative;
