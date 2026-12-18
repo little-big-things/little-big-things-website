@@ -24,7 +24,7 @@ const longCopy =
 
 const logos = [
 	{ file: "lbt-mark-mountain.svg", label: "Mountain", note: "For light backgrounds", tile: "is-paper" },
-	{ file: "lbt-mark-ink.svg", label: "Ink", note: "One colour, light backgrounds", tile: "is-paper" },
+	{ file: "lbt-mark-ink.svg", label: "Ink", note: "For light backgrounds", tile: "is-paper" },
 	{ file: "lbt-mark-paper.svg", label: "Paper", note: "For dark backgrounds", tile: "is-mountain" },
 ];
 
@@ -152,7 +152,7 @@ const colours = [
               <button class={`press-swatch ${c.cls}`} type="button" data-copy-text={c.hex} aria-label={`Copy ${c.name}’s hex value, ${c.hex}`}>
                 <span class="press-swatch-tag"><span class="press-copy-idle">Copy hex</span><span class="press-copy-done" aria-hidden="true"></span></span>
               </button>
-              <div class="press-logo-label">{c.name}<span class="press-meta">{c.hex} · RGB {c.rgb}</span></div>
+              <div class="press-logo-label">{c.name}<span class="press-meta">{c.hex}<br />RGB {c.rgb}</span></div>
             </li>
           ))}
         </ul>

@@ -107,7 +107,7 @@
     }
     /* The horizontal logo (mountain and wordmark in one SVG), one colour. */
     .nav-mark { display: flex; color: var(--mark-color); }
-    .nav-mark svg { display: block; width: 160px; height: auto; }
+    .nav-mark svg { display: block; width: 152px; height: auto; }
     /* Links (they go to places on the page) styled as buttons: padding gives a
        36px-tall hit area, and the 8px gap + 2×12px padding keeps the text 32px
        apart as before. The negative margin keeps "Contact" on the container edge. */
