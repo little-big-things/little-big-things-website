@@ -15,6 +15,7 @@ import christinaPhoto from "../assets/team/christina-frazer.jpg";
 import helenPhoto from "../assets/team/helen-v-holmes.jpg";
 import chelseaPhoto from "../assets/team/chelsea-charles.jpg";
 import henryPhoto from "../assets/team/henry-deane.jpg";
+import skyePhoto from "../assets/team/skye.jpg";
 import { caseStudies } from "../data/case-studies";
 
 // "See our work" in the hero opens the first case study for now. Drafts
@@ -45,7 +46,7 @@ const crew: { name: string; role: string; photo?: ImageMetadata; pos?: string }[
 	{ name: "Chelsea Charles", role: "Executive Assistant", photo: chelseaPhoto },
 	{ name: "Henry Deane", role: "[Role]", photo: henryPhoto },
 	{ name: "Bobby Polycap", role: "[Role]" },
-	{ name: "Skye", role: "Office dog · Head of Morale" },
+	{ name: "Skye", role: "Office dog · Head of Morale", photo: skyePhoto },
 ];
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
