@@ -1,0 +1,155 @@
+---
+// One case study page per entry in src/data/case-studies.ts. Drafts build
+// only in dev (see the note at the top of that file).
+//
+// Layout after thoughtbot's case studies: title and summary beside a facts
+// block, a large image, then one reading column with a story heading per
+// section and figures (images, a stat, a client quote) between them. Grey
+// boxes mark images we still need. A case study marked `anonymous` drops
+// the client's name and logo (see clientName in the data file).
+import MarketingLayout from "../../layouts/MarketingLayout.astro";
+import SiteNav from "../../components/SiteNav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import CaseQuote from "../../components/CaseQuote.astro";
+import { caseStudies, liveCaseStudies, clientName, clientNameInline, clientText, type CaseStudy } from "../../data/case-studies";
+import { caseLogos } from "../../data/case-logos";
+
+export function getStaticPaths() {
+	return liveCaseStudies.map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+
+const { study } = Astro.props as { study: CaseStudy };
+const index = caseStudies.indexOf(study);
+const { Logo, height: logoHeight = 0, showName = false } = caseLogos[study.slug] ?? {};
+const num = String(index + 1).padStart(2, "0");
+
+// The case studies either side with a page in this build. The first has no
+// previous one; the last one's next wraps round to the first.
+const others = liveCaseStudies.filter((c) => c !== study);
+const prev = others.findLast((c) => caseStudies.indexOf(c) < index);
+const next = others.find((c) => caseStudies.indexOf(c) > index) ?? others[0];
+
+const url = `https://littlebigthings.co/work/${study.slug}`;
+const isTbc = (v: string) => v.startsWith("[");
+---
+
+<MarketingLayout
+	title={`${clientName(study)}: ${study.title} — Little Big Things`}
+	description={clientText(study, study.summary)}
+	canonical={url}
+	noindex={study.draft}
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <SiteNav current="work" />
+
+  <main id="main">
+
+    <article>
+      <header class="case-hero">
+        <div class="container">
+          <a class="case-back" href="/#work"><span class="arrow" aria-hidden="true">&larr;</span> Selected work</a>
+          <div class="eyebrow"><span class="num">{num}</span><span class="bar"></span><span>Case study</span></div>
+
+          <div class="case-brand">
+            {study.anonymous ? (
+              <span class="case-client">{study.anonName}</span>
+            ) : (
+              <>
+                {Logo && <span class="case-hero-logo" aria-hidden="true"><Logo style={`height:${logoHeight * 1.6}rem`} /></span>}
+                <span class:list={["case-client", { "visually-hidden": !showName }]}>{study.client}</span>
+              </>
+            )}
+          </div>
+
+          <h1 class="section-title case-title">{study.title}</h1>
+
+          <div class="case-intro">
+            <p class="case-lede">
+              {clientText(study, study.summary)}
+            </p>
+            <div class="case-facts-wrap">
+              <dl class="case-facts">
+                {study.facts.map((f) => (
+                  <div>
+                    <dt>{f.label}</dt>
+                    <dd class:list={{ "is-tbc": isTbc(f.value) }}>
+                      {f.label === "Client" ? clientName(study) : f.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <figure class="case-ph case-ph--hero"><figcaption>Image: {study.hero}</figcaption></figure>
+      </div>
+
+      <section class="case-results" aria-label="Result">
+        <div class:list={["container case-result", { "is-tbc": isTbc(study.result.value) }]}>
+          <p class="case-result-value">{study.result.value}</p>
+          <p class="case-result-label">{study.result.label}</p>
+        </div>
+      </section>
+
+      <div class="container case-story">
+        {study.sections.map((s, i) => (
+          <>
+            <section class="case-section" aria-labelledby={`s${i}`}>
+              <p class="case-label">{s.label}</p>
+              <h2 class="case-h2" id={`s${i}`}>{s.heading}</h2>
+              {s.paragraphs.map((p) => (
+                <p>{clientText(study, p)}</p>
+              ))}
+            </section>
+            {s.after?.map((f) =>
+              f.kind === "image" ? (
+                <figure class="case-ph"><figcaption>Image: {f.caption}</figcaption></figure>
+              ) : f.kind === "stat" ? (
+                <div class:list={["case-stat", { "is-tbc": isTbc(f.value) }]}>
+                  <p class="case-stat-value">{f.value}</p>
+                  <p class="case-stat-label">{f.label}</p>
+                </div>
+              ) : (
+                <CaseQuote quote="[Placeholder quote, to request at sign-off: one or two sentences in the client’s own words on what changed for their team.]" name="[Name]" role="[Title]" client={clientNameInline(study)} />
+              )
+            )}
+          </>
+        ))}
+      </div>
+    </article>
+
+    <nav class="press-block case-next" aria-label="More case studies">
+      <div class="container case-next-row">
+        {prev && (
+          <a class="case-next-link case-next-link--prev" href={`/work/${prev.slug}`}>
+            <span class="case-next-label">Previous case study</span>
+            <span class="case-next-name"><span class="arrow" aria-hidden="true">&larr;</span> {clientName(prev)}</span>
+          </a>
+        )}
+        {next ? (
+          <a class="case-next-link case-next-link--next" href={`/work/${next.slug}`}>
+            <span class="case-next-label">Next case study</span>
+            <span class="case-next-name">{clientName(next)} <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        ) : (
+          <a class="case-next-link case-next-link--next" href="/#work">
+            <span class="case-next-label">Selected work</span>
+            <span class="case-next-name">Back to all work <span class="arrow" aria-hidden="true">&rarr;</span></span>
+          </a>
+        )}
+      </div>
+    </nav>
+
+    <section class="press-block case-cta" aria-label="Book a call">
+      <div class="container case-cta-inner">
+        <p>Working on something like this?</p>
+        <a class="btn btn-primary btn-lg" href="/#contact">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</MarketingLayout>

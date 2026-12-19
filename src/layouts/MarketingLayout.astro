@@ -13,12 +13,27 @@ interface Props {
 	preloadAccent?: boolean;
 }
 
+// Share images need an absolute URL. Production serves them from
+// littlebigthings.co, but a branch preview's new image isn't there until the
+// branch reaches main, so a preview link would unfurl with a broken image.
+// Cloudflare Workers Builds sets WORKERS_CI_BRANCH; a branch other than main
+// is served at <branch>-little-big-things-website.tim-frazer.workers.dev
+// (lowercased, other characters as "-"), so point its images there instead.
+// A name too long for one DNS label falls back to production.
+const ciBranch = process.env.WORKERS_CI_BRANCH;
+const previewLabel = ciBranch && ciBranch !== "main"
+	? `${ciBranch.toLowerCase().replace(/[^a-z0-9]/g, "-")}-little-big-things-website`
+	: undefined;
+const imageOrigin = previewLabel && previewLabel.length <= 63
+	? `https://${previewLabel}.tim-frazer.workers.dev`
+	: "https://littlebigthings.co";
+
 const {
 	title,
 	description,
 	canonical = "https://littlebigthings.co/",
-	image = "https://littlebigthings.co/og-image-2.png",
-	imageAlt = "Little Big Things: “the little things compound.”",
+	image = `${imageOrigin}/og-image-5.png`,
+	imageAlt = "The Little Big Things logo",
 	noindex = false,
 	preloadAccent = false,
 } = Astro.props;
@@ -29,7 +44,7 @@ const {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#190ADB" />
+		<meta name="theme-color" content="#13269F" />
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
 		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -38,7 +53,7 @@ const {
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="preload" href="/fonts/soehne-halbfett.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/lora-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-		{preloadAccent && <link rel="preload" href="/fonts/overused-grotesk-compound-var.woff2" as="font" type="font/woff2" crossorigin />}
+		{preloadAccent && <link rel="preload" href="/fonts/overused-grotesk-accent-var.woff2" as="font" type="font/woff2" crossorigin />}
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		{description && <meta property="og:description" content={description} />}
