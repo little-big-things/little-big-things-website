@@ -3,10 +3,8 @@
 //
 // Publishing: a case study stays `draft: true` until the client has signed
 // off on the copy, the use of their name and marks, and any figures. Drafts
-// build in `pnpm dev` and on Cloudflare's branch previews (public URLs, so
-// anyone with the link can see them; the pages are noindexed). Production
-// builds from `main`, and `pnpm deploy`, skip their pages and keep their
-// homepage card on "Coming soon" in every build, so a deploy can't publish one by accident.
+// build only in local `pnpm dev`. Production and public branch builds
+// skip the pages; homepage cards render only signed-off studies.
 // `checks` lists what's still open before sign-off. It's for reviewers
 // reading this file and never renders anywhere.
 //
@@ -264,8 +262,6 @@ export const clientText = (study: CaseStudy, text: string) =>
 		: text;
 
 /** Case studies with a page in this build: every one in dev, only signed-off ones in production. */
-// Cloudflare Workers Builds sets WORKERS_CI_BRANCH to the branch it is
-// building; anything but `main` is a branch preview.
-const ciBranch = process.env.WORKERS_CI_BRANCH;
-const showDrafts = import.meta.env.DEV || (!!ciBranch && ciBranch !== "main");
+// Public preview URLs are not access control. Draft pages are local-dev only.
+const showDrafts = import.meta.env.DEV;
 export const liveCaseStudies = caseStudies.filter((c) => showDrafts || !c.draft);

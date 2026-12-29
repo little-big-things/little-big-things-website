@@ -1141,3 +1141,11 @@
     .cq-who b { display: block; font-weight: 500; }
     .cq-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgb(255 250 248 / .25); flex: none; }
     .cq :focus-visible { outline-color: var(--page-accent-fg); }
+
+/* The inquiry is a local draft, not a submitted form. */
+.contact-form[hidden], #inquiry-draft[hidden] { display: none; }
+#inquiry-draft { display: grid; gap: 12px; }
+
+.hero.hero-no-ticker { padding-bottom: 56px; }
+.editorial-hero .case-lede { margin-top: 20px; }
+.editorial-hero .btn { margin-top: 24px; }

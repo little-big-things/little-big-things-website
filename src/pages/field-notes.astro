@@ -1,0 +1,62 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const principles = [
+  { title: "Start with the business problem.", body: "If nobody can explain what a better answer would change, buying another tool probably isn't the answer." },
+  { title: "Be curious. Then be precise.", body: "Research, test assumptions, and separate what we know from what we think. A confident answer is not necessarily a correct one." },
+  { title: "Make it useful and make it beautiful.", body: "Design is how people use a thing, not the icing we put on at the end. Good software should work well and feel good to use." },
+  { title: "Use AI when it earns its keep.", body: "Compare quality, cost, speed and failure modes. Sometimes a simpler model, a rule or a human is the better decision." },
+  { title: "Actually ship the thing.", body: "A beautiful deck is not a working system. Build, test, document and hand over something the team can run." },
+  { title: "The little things compound.", body: "Improve the next decision, the next process and the next product. Measure the work, learn from it, and keep going." },
+];
+const research = [
+  { title: "The economics of creative AI", body: "How do we evaluate likeness, style, repeatability, latency and cost per accepted result in a consumer product?" },
+  { title: "Identifying objects under uncertainty", body: "When does a smaller model or catalog lookup beat a frontier model, and when should the system defer to a person?" },
+  { title: "Right SQL, wrong answer", body: "What happens when a query runs successfully but answers the wrong business question? How can definitions and independent checks help?" },
+];
+---
+<MarketingLayout title="Field Notes — Little Big Things" description="Our approach to research, engineering, creative work and building useful things." canonical="https://littlebigthings.co/field-notes">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteNav current="lab" />
+  <main id="main">
+    <header class="case-hero editorial-hero">
+      <div class="container">
+        <a class="case-back" href="/#lab"><span class="arrow" aria-hidden="true">&larr;</span> Our lab</a>
+        <div class="eyebrow"><span class="bar"></span><span>Little Big Things · Field Notes</span></div>
+        <h1 class="section-title case-title">Take the work seriously. Not ourselves.</h1>
+        <p class="case-lede">We're a research-led data, AI and software studio. We believe good work should be well made, worth paying for, and make a meaningful difference. We use curiosity, evidence and a sense of humour to get there.</p>
+      </div>
+    </header>
+    <section class="services">
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">01</span><span class="bar"></span><span>How we work</span></div><h2 class="section-title">The 1% advantage.</h2></div>
+          <p class="section-kicker">The advantage is the habit of seeing the whole problem: the people, the data, the design, the software and the economics. It's not a promise of a particular percentage improvement.</p>
+        </header>
+        <div class="focus-grid">
+          {principles.map((item) => <article class="focus-cell"><h3 class="focus-name">{item.title}</h3><p>{item.body}</p></article>)}
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">02</span><span class="bar"></span><span>Applied research</span></div><h2 class="section-title">Questions worth testing.</h2></div>
+          <p class="section-kicker">A working research agenda, not a list of published findings. We want to explain what worked, what didn't, and how we know.</p>
+        </header>
+        <div class="focus-grid">
+          {research.map((item) => <article class="focus-cell"><h3 class="focus-name">{item.title}</h3><p>{item.body}</p></article>)}
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="container band-grid">
+        <div><div class="eyebrow"><span class="bar"></span><span>Read and listen</span></div><h2>Stay curious.</h2><p>Self Taught Engineer is our newsletter and podcast about the craft of engineering, learning and the people behind the work.</p><a class="band-cta" href="https://selftaught.engineer">Read Self Taught Engineer <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+        <dl class="band-meta"><div class="row"><dt>In the studio</dt><dd><a href="/#lab">Our own products</a></dd></div><div class="row"><dt>Client work</dt><dd><a href="/#services">What we do</a></dd></div></dl>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</MarketingLayout>
