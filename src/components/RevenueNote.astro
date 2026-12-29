@@ -1,0 +1,74 @@
+---
+// Fictional example of the editorial format, not a client result or research finding.
+const orders = [
+  { label: "Order A", gross: 120, refund: 0 },
+  { label: "Order B", gross: 85, refund: 0 },
+  { label: "Order C", gross: 60, refund: 60 },
+  { label: "Order D", gross: 35, refund: 15 },
+];
+const gross = orders.reduce((n, o) => n + o.gross, 0);
+const refunds = orders.reduce((n, o) => n + o.refund, 0);
+const net = gross - refunds;
+---
+<article class="note-feature" aria-labelledby="revenue-title">
+  <div class="note-story">
+    <div class="eyebrow"><span class="bar"></span><span>Visual essay · illustrative example</span></div>
+    <h2 class="section-title" id="revenue-title">How can two dashboards both be right?</h2>
+    <p>The shop made $300 in sales. Or $225. Same four orders, same day, same shop. Which number should we use?</p>
+    <p>Move between the two views. The answer changes when the question changes, not when the data changes.</p>
+  </div>
+  <figure class="note-chart" data-revenue-note>
+    <figcaption class="note-chart-caption">
+      <span class="eyebrow">Four fictional orders</span>
+      <span class="note-caption-label" data-revenue-label>Gross order value</span>
+      <strong class="note-total" aria-live="polite" data-revenue-total>${gross}</strong>
+    </figcaption>
+    <fieldset class="note-modes">
+      <legend class="visually-hidden">Choose a metric</legend>
+      <label><input type="radio" name="revenue-mode" value="gross" checked /><span>Before refunds</span></label>
+      <label><input type="radio" name="revenue-mode" value="net" /><span>After refunds</span></label>
+    </fieldset>
+    <ul class="note-bars" aria-label="Order value by order">
+      {orders.map((order) => (
+        <li data-gross={order.gross} data-net={order.gross - order.refund}>
+          <span>{order.label}</span>
+          <span class="note-bar-track" aria-hidden="true"><span data-note-bar style={`width:${order.gross / 120 * 100}%`}></span></span>
+          <span data-note-value>${order.gross}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="note-maths" data-revenue-explanation>Gross: $120 + $85 + $60 + $35 = ${gross}. After $75 of refunds, net is ${net}.</p>
+    <p class="note-source">Source: invented example; excludes taxes, shipping, fees and timing differences. Not actual client data.</p>
+  </figure>
+  <div class="note-story">
+    <h3 class="focus-name">The question matters.</h3>
+    <p>Placed orders can tell us about demand. Sales after refunds answer a different question about what we kept. If we ask for “sales” without defining it, even perfectly valid SQL can give us an answer to the wrong question.</p>
+    <p>Before choosing a dashboard or an AI model, we need to agree what we are measuring and why.</p>
+  </div>
+</article>
+<script>
+  const widget = document.querySelector<HTMLElement>("[data-revenue-note]");
+  if (widget) {
+    const total = widget.querySelector<HTMLElement>("[data-revenue-total]");
+    const label = widget.querySelector<HTMLElement>("[data-revenue-label]");
+    const explanation = widget.querySelector<HTMLElement>("[data-revenue-explanation]");
+    const rows = Array.from(widget.querySelectorAll<HTMLElement>(".note-bars li"));
+    const fmt = (n: number) => `$${n}`;
+    const render = (mode: "gross" | "net") => {
+      const values = rows.map(row => Number(mode === "gross" ? row.dataset.gross : row.dataset.net));
+      rows.forEach((row, i) => {
+        const bar = row.querySelector<HTMLElement>("[data-note-bar]");
+        const value = row.querySelector<HTMLElement>("[data-note-value]");
+        if (bar) bar.style.width = `${values[i] / 120 * 100}%`;
+        if (value) value.textContent = fmt(values[i]);
+      });
+      if (label) label.textContent = mode === "gross" ? "Gross order value" : "After refunds";
+      if (total) total.textContent = fmt(values.reduce((a, b) => a + b, 0));
+      if (explanation) explanation.textContent = mode === "gross"
+        ? "Gross: $120 + $85 + $60 + $35 = $300. After $75 of refunds, net is $225."
+        : "Net: $120 + $85 + $0 + $20 = $225. One full refund and one partial refund changed the total.";
+    };
+    widget.querySelectorAll<HTMLInputElement>("input[name='revenue-mode']").forEach(input =>
+      input.addEventListener("change", () => render(input.value === "net" ? "net" : "gross")));
+  }
+</script>

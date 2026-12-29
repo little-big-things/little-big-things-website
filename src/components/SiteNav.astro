@@ -1,5 +1,5 @@
 ---
-// Site header: the mark, the section links and Book a call. On phones
+// Site header: the mark, the section links and Start a conversation. On phones
 // (≤720px) the links move into a side menu that grows out of a round button
 // (after olivierlarose.com's "Awwwards side menu").
 import Logo from "./Logo.astro";
@@ -8,13 +8,14 @@ interface Props {
 	/** "" on the homepage (links jump within the page), "/" elsewhere. */
 	base?: "" | "/";
 	/** The section this page belongs to, marked as current. */
-	current?: "work" | "services" | "team" | "contact";
+	current?: "work" | "services" | "team" | "contact" | "field-notes" | "notes" | "partners";
 }
 const { base = "/", current } = Astro.props;
 
 const nav = [
 	{ id: "work", label: "Work" },
 	{ id: "services", label: "Services" },
+	{ id: "field-notes", label: "Field Notes" },
 	{ id: "team", label: "About" },
 	{ id: "contact", label: "Contact" },
 ].map((l) => ({ ...l, href: `${base}#${l.id}` }));
@@ -30,7 +31,7 @@ const aria = (id: string) => (id === current ? "true" : undefined);
     <nav class="nav-links" aria-label="Main">
       <ul>
         {nav.map((l) => <li><a href={l.href} aria-current={aria(l.id)}>{l.label}</a></li>)}
-        <li class="nav-cta"><a class="btn btn-primary" href={contact}>Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li class="nav-cta"><a class="btn btn-primary" href={contact}>Start a conversation <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
       </ul>
     </nav>
 
@@ -47,7 +48,7 @@ const aria = (id: string) => (id === current ? "true" : undefined);
           {nav.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={aria(l.id)}>{l.label}</a></li>)}
         </ul>
         <ul class="menu-footer">
-          <li style="--i:0"><a href={contact}>Book a call &rarr;</a></li>
+          <li style="--i:0"><a href={contact}>Start a conversation &rarr;</a></li>
           <li style="--i:1"><a href="mailto:tim@littlebigthings.co">tim@littlebigthings.co</a></li>
         </ul>
       </nav>

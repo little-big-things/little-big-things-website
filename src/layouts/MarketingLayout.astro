@@ -34,9 +34,10 @@ const {
 	canonical = "https://littlebigthings.co/",
 	image = `${imageOrigin}/og-image-5.png`,
 	imageAlt = "The Little Big Things logo",
-	noindex = false,
+	noindex: requestedNoindex = false,
 	preloadAccent = false,
 } = Astro.props;
+const noindex = requestedNoindex || !!previewLabel;
 ---
 
 <!doctype html>

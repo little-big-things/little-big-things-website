@@ -1,0 +1,83 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import RevenueNote from "../components/RevenueNote.astro";
+
+const principles = [
+  { title: "Start with the business problem.", body: "If nobody can explain what a better answer would change, buying another tool probably isn't the answer." },
+  { title: "Be curious. Then be precise.", body: "Research, test assumptions, and separate what we know from what we think. A confident answer is not necessarily a correct one." },
+  { title: "Make it useful and make it beautiful.", body: "Design is how people use a thing, not the icing we put on at the end. Good software should work well and feel good to use." },
+  { title: "Use AI when it earns its keep.", body: "Compare quality, cost, speed and failure modes. Sometimes a simpler model, a rule or a human is the better decision." },
+  { title: "Actually ship the thing.", body: "A beautiful deck is not a working system. Build, test, document and hand over something the team can run." },
+  { title: "The little things compound.", body: "Improve the next decision, the next process and the next product. Measure the work, learn from it, and keep going." },
+];
+const research = [
+  { title: "The economics of creative AI", body: "How do we evaluate likeness, style, repeatability, latency and cost per accepted result in a consumer product?" },
+  { title: "Identifying objects under uncertainty", body: "When does a smaller model or catalog lookup beat a frontier model, and when should the system defer to a person?" },
+  { title: "Right SQL, wrong answer", body: "What happens when a query runs successfully but answers the wrong business question? How can definitions and independent checks help?" },
+];
+---
+<MarketingLayout title="Field Notes — Little Big Things" description="Our monthly dispatch on applied research, engineering, creative work and the products we are building, here and on Substack." canonical="https://littlebigthings.co/field-notes">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteNav current="field-notes" />
+  <main id="main">
+    <header class="case-hero editorial-hero">
+      <div class="container">
+        <a class="case-back" href="/#field-notes"><span class="arrow" aria-hidden="true">&larr;</span> Little Big Things</a>
+        <div class="eyebrow"><span class="bar"></span><span>Little Big Things · Field Notes</span></div>
+        <h1 class="section-title case-title">Field Notes.</h1>
+        <p class="case-lede">Every month, we follow a question we can’t stop thinking about. We use research, data, visual storytelling and code to get somewhere interesting. Here and on Substack.</p>
+      </div>
+    </header>
+    <section class="services">
+      <div class="container">
+        <RevenueNote />
+      </div>
+    </section>
+    <section class="services">
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="bar"></span><span>From the workbench</span></div><h2 class="section-title">The things we are working on.</h2></div>
+          <p class="section-kicker">A good story starts with a real question. The research should hold up, the visuals should reveal something, and the reader should leave understanding it a little better. We publish when the story earns it, and aim for one each month.</p>
+        </header>
+        <div class="focus-grid">
+          <article class="focus-cell"><h3 class="focus-name">Low Res You</h3><p>Making the people and pets we love into retro video game characters. What can creative AI do well, and where does the economics actually work?</p></article>
+          <article class="focus-cell"><h3 class="focus-name">NextHands</h3><p>Identifying the things we own, from the everyday to the unusual. Exploring when a smaller model, a catalog or a person is the right answer.</p></article>
+          <article class="focus-cell"><h3 class="focus-name">Monster Mend</h3><p>Hand-drawn characters and thoughtful physical products for children. What can we learn from building with artists instead of defaulting to automation?</p></article>
+        </div>
+        <p style="margin-top:32px">These are projects in development. We'll publish the experiments and results as the evidence becomes available.</p>
+        <p><a class="btn btn-ghost" href="https://selftaught.engineer">Follow our writing on Substack <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+    <section class="services">
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">01</span><span class="bar"></span><span>How we work</span></div><h2 class="section-title">The 1% advantage.</h2></div>
+          <p class="section-kicker">The advantage is the habit of seeing the whole problem: the people, the data, the design, the software and the economics. It is not a promise of a particular percentage improvement.</p>
+        </header>
+        <div class="focus-grid">
+          {principles.map((item) => <article class="focus-cell"><h3 class="focus-name">{item.title}</h3><p>{item.body}</p></article>)}
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">02</span><span class="bar"></span><span>Applied research</span></div><h2 class="section-title">Questions worth testing.</h2></div>
+          <p class="section-kicker">A working research agenda, not a list of published findings. We want to explain what worked, what didn't, and how we know.</p>
+        </header>
+        <div class="focus-grid">
+          {research.map((item) => <article class="focus-cell"><h3 class="focus-name">{item.title}</h3><p>{item.body}</p></article>)}
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="container band-grid">
+        <div><div class="eyebrow"><span class="bar"></span><span>Read and listen</span></div><h2>Stay curious.</h2><p>Field Notes appears here monthly, with companion writing on Substack. Self Taught Engineer is our newsletter and podcast about the craft of engineering, learning and the people behind the work.</p><a class="band-cta" href="https://selftaught.engineer">Read Self Taught Engineer <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+        <dl class="band-meta"><div class="row"><dt>In the studio</dt><dd><a href="/#field-notes">Our own products</a></dd></div><div class="row"><dt>Client work</dt><dd><a href="/#services">What we do</a></dd></div></dl>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</MarketingLayout>

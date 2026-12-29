@@ -11,8 +11,7 @@ pnpm deploy
 
 Pages: the homepage, a press kit at `/press`, case studies at `/work/<slug>`, and a 404.
 Case study copy lives in `src/data/case-studies.ts`. A case study marked as a draft shows up
-in `pnpm dev` and on Cloudflare's branch previews (public links); production builds from `main`
-leave it out until the client signs off.
+only in `pnpm dev`; all production and public branch-preview builds leave it out until the client signs off.
 
 See [AGENTS.md](AGENTS.md) for where things live, how case studies are published, and the
 brand rules.

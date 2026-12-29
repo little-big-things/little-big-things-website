@@ -1,0 +1,52 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const capabilities = [
+  { title: "Data and knowledge", body: "Data platforms, customer views, models, semantic layers, and knowledge graphs. Make information usable and trustworthy." },
+  { title: "Applied AI", body: "Model selection, evaluation, AI workflows and enablement. Build for real scenarios, with human review when it matters." },
+  { title: "Software and digital products", body: "Interfaces, business applications, APIs, integrations and content engines. From a problem worth solving to production." },
+];
+---
+<MarketingLayout title="Delivery partners — Little Big Things" description="A specialist team for defined data, AI, software and creative delivery projects." canonical="https://littlebigthings.co/partners">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteNav current="services" />
+  <main id="main">
+    <header class="case-hero editorial-hero">
+      <div class="container">
+        <a class="case-back" href="/#partners"><span class="arrow" aria-hidden="true">&larr;</span> Little Big Things</a>
+        <div class="eyebrow"><span class="bar"></span><span>Delivery partners</span></div>
+        <h1 class="section-title case-title">More than a pair of hands.</h1>
+        <p class="case-lede">When a project needs specialist data, AI or software expertise, we can own a defined piece of delivery alongside your team. We work from the business problem, agree the outcome, and hand over something you can run.</p>
+        <a class="btn btn-primary btn-lg" href="/#contact">Let's talk about the work <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </header>
+    <section class="services">
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">01</span><span class="bar"></span><span>Capabilities</span></div><h2 class="section-title">Good people. Useful systems.</h2></div>
+          <p class="section-kicker">Our direct offers start with revenue and operational problems. For a delivery partner, we can scope a defined specialist workstream across the same toolkit, from research and design to production and support.</p>
+        </header>
+        <div class="focus-grid">
+          {capabilities.map((item) => <article class="focus-cell"><h3 class="focus-name">{item.title}</h3><p>{item.body}</p></article>)}
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">02</span><span class="bar"></span><span>Engagement</span></div><h2 class="section-title">Know what done means.</h2></div>
+          <p class="section-kicker">A clear scope, named owners, agreed acceptance criteria and a practical handover. We'll confirm capacity, confidentiality and commercial terms before beginning.</p>
+        </header>
+        <ol class="stack">
+          <li class="stack-row"><div class="stack-num">01 / Discover</div><h3 class="stack-h">Define the work</h3><div class="stack-body"><p>Identify the decision or workflow, the constraints and what the evidence must show.</p></div><div class="stack-meta"><b>Scoped</b></div></li>
+          <li class="stack-row"><div class="stack-num">02 / Build</div><h3 class="stack-h">Own delivery</h3><div class="stack-body"><p>Design, implement, test and communicate progress within the agreed scope.</p></div><div class="stack-meta"><b>Accountable</b></div></li>
+          <li class="stack-row"><div class="stack-num">03 / Handoff</div><h3 class="stack-h">Make it operable</h3><div class="stack-body"><p>Document the system, show the tests and agree what the receiving team will own.</p></div><div class="stack-meta"><b>Verifiable</b></div></li>
+        </ol>
+        <p style="margin-top:32px"><a class="btn btn-primary" href="/#contact">Describe your project <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</MarketingLayout>

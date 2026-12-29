@@ -12,4 +12,8 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url><loc>https://littlebigthings.co/field-notes</loc></url>
+  <url><loc>https://littlebigthings.co/partners</loc></url>
+  <url><loc>https://littlebigthings.co/marketing-data</loc></url>
+  <url><loc>https://littlebigthings.co/operations</loc></url>
 </urlset>

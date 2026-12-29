@@ -1,0 +1,100 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const offers = [
+  {
+    num: "01 / Diagnose",
+    title: "Operations & Data Diagnostic",
+    subtitle: "Too much time lost between systems",
+    body: "Map the workflow from input to outcome, the systems and teams involved, and where information is lost or re-entered. Check ownership, failure points and evidence before recommending a change.",
+    outcome: "A current-state map, prioritized fixes, options and an implementation roadmap with assumptions.",
+    timing: "2–4 weeks",
+    scope: "Scoped diagnostic",
+    route: "diagnostic",
+  },
+  {
+    num: "02 / Connect",
+    title: "Trusted Business View",
+    subtitle: "Reports disagree or can’t be trusted",
+    body: "Start with the operating question or disputed metric. Agree on definitions, reconcile the relevant sources and design the data foundation that supports a repeatable answer.",
+    outcome: "A reconciled view of the agreed problem, definitions, proposed owners and a maintenance plan.",
+    timing: "2–4 weeks",
+    scope: "Initial analysis and plan",
+    route: "trusted",
+  },
+  {
+    num: "03 / Implement",
+    title: "Fractional Implementation",
+    subtitle: "A plan, nobody to build it",
+    body: "Deliver a defined workflow, integration, reliable data pipeline, software application or evaluated AI capability. Test against the agreed acceptance criteria with the team that will run it.",
+    outcome: "Agreed deliverables, tests, documentation and a handover.",
+    timing: "Scoped delivery",
+    scope: "Timing agreed together",
+    route: "implementation",
+  },
+];
+---
+<MarketingLayout title="Operations and trusted data — Little Big Things" description="Fix disconnected business systems, unreliable metrics and manual workflows. Scoped data, software and applied AI delivery for growing businesses." canonical="https://littlebigthings.co/operations">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteNav current="services" />
+  <main id="main">
+    <header class="case-hero editorial-hero">
+      <div class="container">
+        <a class="case-back" href="/#services"><span class="arrow" aria-hidden="true">&larr;</span> Little Big Things</a>
+        <div class="eyebrow"><span class="bar"></span><span>Operations · Systems &amp; trusted data</span></div>
+        <h1 class="section-title case-title">Make the business easier to run.</h1>
+        <p class="case-lede">Your inventory, orders, accounting and reports should agree. Your team should not have to re-enter the same information three times. We find what is breaking, work out what is worth fixing and build systems your team can actually run.</p>
+        <a class="btn btn-primary btn-lg" href="/?route=operations#contact">Tell us what isn't working <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </header>
+    <section class="services">
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">01</span><span class="bar"></span><span>Who it's for</span></div><h2 class="section-title">You’ve outgrown the workarounds.</h2></div>
+          <p class="section-kicker">For founders, operations leaders and technical teams whose tools and processes have not kept up with the business. Here are three good reasons to talk.</p>
+        </header>
+        <div class="focus-grid">
+          <article class="focus-cell"><h3 class="focus-name">The systems don’t agree.</h3><p>Inventory and orders get out of sync. People reconcile reports by hand. You need a clear view of where information breaks.</p></article>
+          <article class="focus-cell"><h3 class="focus-name">The numbers don’t add up.</h3><p>Teams disagree about core metrics or struggle to get reliable answers. You need usable data, shared definitions and clear ownership.</p></article>
+          <article class="focus-cell"><h3 class="focus-name">A plan. Nobody to build it.</h3><p>You have a roadmap, but the capacity and integrations needed to make it real are missing.</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">02</span><span class="bar"></span><span>Three engagements</span></div><h2 class="section-title">Start with one question.</h2></div>
+          <p class="section-kicker">You don't need to commission an entire data platform. Agree the question, the evidence and the smallest useful outcome first. Timelines depend on scope and access.</p>
+        </header>
+        <ol class="stack">
+          {offers.map(offer => (
+            <li class="stack-row">
+              <div class="stack-num">{offer.num}</div>
+              <h3 class="stack-h">{offer.title}<small>{offer.subtitle}</small></h3>
+              <div class="stack-body"><p>{offer.body}</p><p style="margin-top:12px"><strong>You get:</strong> {offer.outcome}</p><p style="margin-top:16px"><a href={`/?route=${offer.route}#contact`}>Discuss this engagement <span class="arrow" aria-hidden="true">&rarr;</span></a></p></div>
+              <div class="stack-meta"><b>{offer.timing}</b>{offer.scope}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    <section class="services">
+      <div class="container invest-grid">
+        <div>
+          <div class="eyebrow"><span class="bar"></span><span>Evidence before opinion</span></div>
+          <h2 class="section-title">Two dashboards. Two answers. Now what?</h2>
+          <p class="invest-lede">Before you replace a platform or automate a report, make sure the numbers answer the same question. Try our fictional example in Field Notes.</p>
+          <a class="btn btn-ghost" href="/field-notes">Read Field Notes <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div>
+          <h3 class="focus-name">Start with the decision.</h3>
+          <p class="section-kicker">What are you trying to change? What would a better decision be worth? Who owns it? We scope from there.</p>
+          <p style="margin-top:24px"><a class="btn btn-primary" href="/?route=operations#contact">Start a conversation <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</MarketingLayout>
