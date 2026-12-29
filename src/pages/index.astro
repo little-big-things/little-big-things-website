@@ -23,7 +23,15 @@ import { caseStudies } from "../data/case-studies";
 // Links to a case study only once it is signed off (draft: false). Draft pages
 // build only in local dev, reachable by URL for review.
 const publishedStudies = caseStudies.filter((study) => !study.draft);
-const firstCase = publishedStudies.length ? `/work/${publishedStudies[0].slug}` : "#lab";
+// Review builds show the three draft cards without exposing draft details.
+const reviewBuild = import.meta.env.DEV || (!!process.env.WORKERS_CI_BRANCH && process.env.WORKERS_CI_BRANCH !== "main");
+const visibleStudies = reviewBuild ? caseStudies : publishedStudies;
+const reviewCards: Record<string, { title: string; summary: string }> = {
+  "molecular-you": { title: "Analytics and data foundations", summary: "How to organize analytics so people can trust the data and make better decisions." },
+  "joopiter": { title: "Customer data across channels", summary: "How to understand a customer's journey when their interactions span different systems." },
+  "estate-planning-platform": { title: "Data team and platform roadmap", summary: "How to plan the people, ownership and technical work needed for a sustainable data platform." },
+};
+const firstCase = "#work";
 // Logo usage requires its own approval; the ticker stays ready for approved marks.
 const showClientTicker = false;
 import { caseLogos } from "../data/case-logos";
@@ -112,7 +120,7 @@ const trusted: TrustedClient[] = [
 
         <div class="hero-ctas">
           <a class="btn btn-primary btn-lg" href="#contact">Tell us what is stuck <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-ghost btn-lg" href={firstCase}>{publishedStudies.length ? "See our work" : "Explore our lab"}</a>
+          <a class="btn btn-ghost btn-lg" href={firstCase}>See our work</a>
         </div>
       </div>
     </div>
@@ -233,40 +241,40 @@ const trusted: TrustedClient[] = [
           <div class="eyebrow"><span class="num">03</span><span class="bar"></span><span>Selected work</span></div>
           <h2 class="section-title">What we&rsquo;ve built, and what it changed.</h2>
           <p class="section-kicker">
-            The problem, what we built, and what changed. We publish client stories when the evidence and permission are in place.
+            The problem, what we built, and what changed. Each story shows how we think and what we deliver. Client details and findings are published once approved.
           </p>
         </header>
 
-        <!-- Case studies: copy and publish status live in src/data/case-studies.ts.
-             A card links to its page only once it's signed off (draft: false), in
-             every build; draft cards do not render publicly. The logo is the heading; only the MY
-             mark needs its name spelled out. -->
-        {publishedStudies.length > 0 ? <ul class="case-grid">
-          {publishedStudies.map((study) => {
+        <!-- Local dev can review full drafts. Public branch previews show
+             only non-identifying review cards until each case is signed off. -->
+        {visibleStudies.length > 0 ? <ul class="case-grid">
+          {visibleStudies.map((study) => {
             const i = caseStudies.indexOf(study);
             const live = !study.draft;
+            const draftLocal = study.draft && import.meta.env.DEV;
+            const link = live || draftLocal ? `/work/${study.slug}` : undefined;
             const { Logo, height = 0, showName = false } = caseLogos[study.slug] ?? {};
             return (
               <li>
-                <a class:list={["case-card", { "is-soon": !live }]} href={live ? `/work/${study.slug}` : undefined} aria-disabled={live ? undefined : "true"}>
-                  <div class="case-top"><span class="case-num">{String(i + 1).padStart(2, "0")}</span><span class="case-status">{live ? "Read the case study" : "Coming soon"} <span class="case-arrow" aria-hidden="true">&rarr;</span></span></div>
-                  {study.anonymous ? (
+                <a class:list={["case-card", { "is-soon": !link, "is-review": !link }]} href={link} aria-disabled={link ? undefined : "true"}>
+                  <div class="case-top"><span class="case-num">{String(i + 1).padStart(2, "0")}</span><span class="case-status">{live ? "Read the case study" : draftLocal ? "Review draft" : "In review"} {link && <span class="case-arrow" aria-hidden="true">&rarr;</span>}</span></div>
+                  {live || draftLocal ? (
                     <>
-                      <div class="case-logo" aria-hidden="true"><span class="case-anon">{study.anonName}</span></div>
-                      <h3 class="visually-hidden">{study.anonName}</h3>
+                      {study.anonymous ? (
+                        <><div class="case-logo" aria-hidden="true"><span class="case-anon">{study.anonName}</span></div><h3 class="visually-hidden">{study.anonName}</h3></>
+                      ) : (
+                        <><div class="case-logo" aria-hidden="true">{Logo && <Logo style={`height:${height}rem`} />}</div><h3 class={showName ? "case-name" : "visually-hidden"}>{study.client}</h3></>
+                      )}
+                      <p class="case-card-title">{study.title}</p>
                     </>
                   ) : (
-                    <>
-                      <div class="case-logo" aria-hidden="true">{Logo && <Logo style={`height:${height}rem`} />}</div>
-                      <h3 class={showName ? "case-name" : "visually-hidden"}>{study.client}</h3>
-                    </>
+                    <><h3 class="case-name">{reviewCards[study.slug]?.title ?? "Client case study"}</h3><p class="case-card-title">{reviewCards[study.slug]?.summary ?? "Full story awaiting client approval."}</p></>
                   )}
-                  {live && <p class="case-card-title">{study.title}</p>}
                 </a>
               </li>
             );
           })}
-        </ul> : <div class="focus-cell"><h3 class="focus-name">Good work takes evidence.</h3><p>We are preparing selected case studies. In the meantime, see how we approach our own experiments and products in the lab.</p><a class="btn btn-ghost" href="#lab">Explore our lab <span class="arrow" aria-hidden="true">&rarr;</span></a></div>}
+        </ul> : <div class="focus-cell"><h3 class="focus-name">Good work takes evidence.</h3><p>We are preparing selected case studies. In the meantime, see how we approach our experiments and products in Field Notes.</p><a class="btn btn-ghost" href="/field-notes">Read Field Notes <span class="arrow" aria-hidden="true">&rarr;</span></a></div>}
       </div>
     </div>
   </section>
@@ -322,15 +330,15 @@ const trusted: TrustedClient[] = [
     </div>
   </section>
 
-  <!-- ===== STUDIO LAB ===== -->
-  <section class="services" id="lab">
+  <!-- ===== FIELD NOTES ===== -->
+  <section class="services" id="field-notes">
     <div class="container">
       <header class="section-head">
         <div>
-          <div class="eyebrow"><span class="num">05</span><span class="bar"></span><span>Our lab</span></div>
-          <h2 class="section-title">We build things of our own, too.</h2>
+          <div class="eyebrow"><span class="num">05</span><span class="bar"></span><span>Field Notes</span></div>
+          <h2 class="section-title">What we are making. What we are learning.</h2>
         </div>
-        <p class="section-kicker">The best way to understand a technology is to put it to work. These are our own projects in development, not client case studies or promises about results.</p>
+        <p class="section-kicker">Field Notes is our monthly dispatch from the workbench, here and on Substack. Research, experiments, design, and the things we are building ourselves. We will share what works, what doesn’t and what we learn along the way.</p>
       </header>
       <div class="focus-grid">
         <article class="focus-cell">
@@ -346,7 +354,7 @@ const trusted: TrustedClient[] = [
           <p>Artist-led characters and physical products for children. A reminder that not every good idea needs AI.</p>
         </article>
       </div>
-      <p class="section-kicker" style="margin-top:32px"><a class="btn btn-ghost" href="/field-notes">Read our field notes <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+      <p class="section-kicker" style="margin-top:32px"><a class="btn btn-ghost" href="/field-notes">Read Field Notes <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
@@ -395,7 +403,7 @@ const trusted: TrustedClient[] = [
         <div class="eyebrow"><span class="num">08</span><span class="bar"></span><span>Writing and listening</span></div>
         <h2>Not ready to talk? Read along.</h2>
         <p>
-          Read our <a href="/field-notes">Field Notes</a> on research, design and building useful things. Self Taught Engineer is our newsletter and podcast about doing engineering work well without the usual path into it.
+          <a href="/field-notes">Field Notes</a> is our monthly record of research, products and lessons from the work. Self Taught Engineer is our newsletter and podcast about doing engineering work well without the usual path into it.
         </p>
         <a class="band-cta" href="https://selftaught.engineer" {...ext}>Subscribe on Substack <span class="arrow" aria-hidden="true">&rarr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>

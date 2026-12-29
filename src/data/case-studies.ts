@@ -4,7 +4,7 @@
 // Publishing: a case study stays `draft: true` until the client has signed
 // off on the copy, the use of their name and marks, and any figures. Drafts
 // build only in local `pnpm dev`. Production and public branch builds
-// skip the pages; homepage cards render only signed-off studies.
+// skip the pages; public branch previews display non-identifying review cards. Production homepage cards render signed-off studies only.
 // `checks` lists what's still open before sign-off. It's for reviewers
 // reading this file and never renders anywhere.
 //
