@@ -1,0 +1,100 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const offers = [
+  {
+    num: "01 / Diagnose",
+    title: "Customer & Marketing Data Mapping",
+    subtitle: "Traffic, but not enough buyers",
+    body: "Map how people discover and buy from you. Check tracking, customer segments, definitions and gaps against the decisions you need to make.",
+    outcome: "A source and measurement map, the evidence behind the gaps and a prioritized list of tests.",
+    timing: "2–4 weeks",
+    scope: "Scoped diagnostic",
+    route: "mapping",
+  },
+  {
+    num: "02 / Connect",
+    title: "Unified Customer View",
+    subtitle: "Spend without measurable results",
+    body: "Reconcile agreed customer, channel, spend and sales data. Start with one question or metric, then establish the shared definitions and connections needed to answer it.",
+    outcome: "An initial reconciled view, documented assumptions and an implementation plan.",
+    timing: "2–4 weeks",
+    scope: "Initial analysis and plan",
+    route: "unified",
+  },
+  {
+    num: "03 / Implement",
+    title: "Fractional Implementation",
+    subtitle: "A plan, nobody to build it",
+    body: "Deliver a scoped workstream: customer data integration, reporting, reliable measurement, an automation or a new business application. Test it with the people who will use it.",
+    outcome: "Agreed deliverables, tests, documentation and a handover.",
+    timing: "Scoped delivery",
+    scope: "Timing agreed together",
+    route: "implementation",
+  },
+];
+---
+<MarketingLayout title="Customer and marketing data — Little Big Things" description="Find out who buys, which channels work and where marketing spend goes. Three scoped engagements for growing businesses." canonical="https://littlebigthings.co/marketing-data">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <SiteNav current="services" />
+  <main id="main">
+    <header class="case-hero editorial-hero">
+      <div class="container">
+        <a class="case-back" href="/#services"><span class="arrow" aria-hidden="true">&larr;</span> Little Big Things</a>
+        <div class="eyebrow"><span class="bar"></span><span>Revenue · Customer &amp; marketing data</span></div>
+        <h1 class="section-title case-title">Stop guessing what makes people buy.</h1>
+        <p class="case-lede">Traffic, clicks, campaigns, customers, orders. They should tell one story, but they rarely do. We help growing businesses understand who buys, which channels work and where marketing money goes. Then we build the systems to act on it.</p>
+        <a class="btn btn-primary btn-lg" href="/?route=revenue#contact">Tell us what isn't working <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </header>
+    <section class="services">
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">01</span><span class="bar"></span><span>Who it's for</span></div><h2 class="section-title">You've outgrown guessing.</h2></div>
+          <p class="section-kicker">A growing independent business with a marketing owner, multiple channels and a question that another dashboard won't answer. These are three good reasons to talk.</p>
+        </header>
+        <div class="focus-grid">
+          <article class="focus-cell"><h3 class="focus-name">Traffic. No conversions.</h3><p>People visit but don't buy. You need to know where the customer journey breaks and what to test.</p></article>
+          <article class="focus-cell"><h3 class="focus-name">Where did the money go?</h3><p>Advertising platforms report different returns. You need a defensible link between spend and business outcomes.</p></article>
+          <article class="focus-cell"><h3 class="focus-name">A plan. Nobody to build it.</h3><p>You know what needs fixing, but the people, data connections or engineering capacity aren't there.</p></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <header class="section-head">
+          <div><div class="eyebrow"><span class="num">02</span><span class="bar"></span><span>Three engagements</span></div><h2 class="section-title">Start with one question.</h2></div>
+          <p class="section-kicker">You don't need to commission an entire data platform. Agree the question, the evidence and the smallest useful outcome first. Timelines depend on scope and access.</p>
+        </header>
+        <ol class="stack">
+          {offers.map(offer => (
+            <li class="stack-row">
+              <div class="stack-num">{offer.num}</div>
+              <h3 class="stack-h">{offer.title}<small>{offer.subtitle}</small></h3>
+              <div class="stack-body"><p>{offer.body}</p><p style="margin-top:12px"><strong>You get:</strong> {offer.outcome}</p><p style="margin-top:16px"><a href={`/?route=${offer.route}#contact`}>Discuss this engagement <span class="arrow" aria-hidden="true">&rarr;</span></a></p></div>
+              <div class="stack-meta"><b>{offer.timing}</b>{offer.scope}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    <section class="services">
+      <div class="container invest-grid">
+        <div>
+          <div class="eyebrow"><span class="bar"></span><span>Evidence before opinion</span></div>
+          <h2 class="section-title">Two dashboards. Two answers. Now what?</h2>
+          <p class="invest-lede">Before you change the marketing budget, make sure the numbers answer the same question. Try our fictional example in Field Notes.</p>
+          <a class="btn btn-ghost" href="/field-notes">Read Field Notes <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div>
+          <h3 class="focus-name">Start with the decision.</h3>
+          <p class="section-kicker">What are you trying to change? What would a better decision be worth? Who owns it? We scope from there.</p>
+          <p style="margin-top:24px"><a class="btn btn-primary" href="/?route=revenue#contact">Start a conversation <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</MarketingLayout>

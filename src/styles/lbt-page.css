@@ -548,6 +548,11 @@
       margin: 0 0 18px;
     }
     .focus-cell p { font-family: var(--font-text); font-size: 1rem; line-height: 1.55; color: var(--page-muted); margin: 0; }
+    .buyer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .buyer-grid .focus-cell .eyebrow { margin: 0 0 12px; }
+    .buyer-signals { margin: 20px 0 24px; padding: 0 0 0 20px; font-size: 0.95rem; line-height: 1.5; }
+    .buyer-signals li + li { margin-top: 6px; }
+    @media (max-width: 880px) { .buyer-grid { grid-template-columns: 1fr; } }
     .about-card .tags {
       display: flex; flex-wrap: wrap; gap: 6px;
       margin: 0; padding: 0; list-style: none;
